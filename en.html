@@ -44,7 +44,7 @@
 
       <nav class="gnb" id="globalNav" aria-label="Main menu">
         <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
-             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+             카테고리 아래에는 제품 종류를 표시 → 누르면 종류별 썸네일 목록 (seed.js 의 types 로 갱신, sub.js · syncGnb) -->
         <ul class="gnb__list">
           <li class="gnb__item">
             <a class="gnb__link" href="/en/products">All Products</a>
@@ -52,31 +52,31 @@
           <li class="gnb__item" data-gnb-category="towel">
             <a class="gnb__link" href="/en/products?category=towel">Towels</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=cooling-towel"><span>Cooling Towel</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=sports-towel"><span>Sports Towel</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=cooling-towel"><span>Cooling Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=sports-towel"><span>Sports Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="fashion">
             <a class="gnb__link" href="/en/products?category=fashion">Fashion</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=uniform"><span>Uniform</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=sports-goods"><span>Sports Goods</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=uniform"><span>Uniform</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=sports-goods"><span>Sports Goods</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="lifestyle">
             <a class="gnb__link" href="/en/products?category=lifestyle">Lifestyle</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=mouse-pad"><span>Mouse Pad</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=coaster"><span>Coaster</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=bath-mat"><span>Bath Mat</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=mouse-pad"><span>Mouse Pad</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=coaster"><span>Coaster</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=bath-mat"><span>Bath Mat</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="leisure">
             <a class="gnb__link" href="/en/products?category=leisure">Leisure/Travel</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=blanket"><span>Blanket</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=picnic-mat"><span>Picnic Mat</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=blanket"><span>Blanket</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=picnic-mat"><span>Picnic Mat</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item gnb__item--divided">
@@ -118,10 +118,10 @@
 
   <main id="main">
     <!-- ================= Hero ================= -->
-    <section class="hero" aria-roledescription="carousel" aria-label="Main banner" data-hero-slider>
+    <section class="hero" aria-label="Main banner" data-hero-slider>
       <div class="hero__track">
         <!-- Banner 1 -->
-        <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+        <div class="hero__slide">
           <div class="hero__inner">
             <div class="hero__text">
               <h1 class="hero__title">Focused on technology,<br>trusted for quality.</h1>
@@ -130,20 +130,6 @@
             </div>
             <figure class="hero__visual">
               <img src="assets/images/core-technology.webp" width="670" height="502" alt="DPROAD digitally printed scarf">
-            </figure>
-          </div>
-        </div>
-
-        <!-- Banner 2 -->
-        <div class="hero__slide hero__slide--transfer" role="group" aria-roledescription="slide" aria-label="2 / 2">
-          <div class="hero__inner">
-            <div class="hero__text">
-              <h2 class="hero__title">The material difference<br>for vivid results</h2>
-              <p class="hero__desc">DPROAD transfer paper solutions, tailored to diverse applications and working conditions.</p>
-              <a class="btn-line hero__btn" href="/en/transfer-paper">Transfer Paper&nbsp;&nbsp;→</a>
-            </div>
-            <figure class="hero__visual">
-              <img src="assets/images/sub/hero-transfer.webp" width="1672" height="941" alt="Digital printer printing on transfer paper">
             </figure>
           </div>
         </div>
@@ -158,7 +144,7 @@
 
         <ul class="product-grid">
           <li class="product-card product-card--slogan-towel">
-            <a class="product-card__link" href="/en/product?id=slogan-towel">
+            <a class="product-card__link" href="/en/products?type=slogan-towel">
               <span class="product-card__media"><img src="assets/images/product-slogan-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">Double-Sided<br>Slogan Towel</span>
             </a>
@@ -170,25 +156,25 @@
             </a>
           </li>
           <li class="product-card product-card--bath-mat-rug">
-            <a class="product-card__link" href="/en/product?id=bath-mat">
+            <a class="product-card__link" href="/en/products?type=bath-mat">
               <span class="product-card__media"><img src="assets/images/product-bath-mat-rug.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">Bath Mat &amp; Rug</span>
             </a>
           </li>
           <li class="product-card product-card--folding-mat">
-            <a class="product-card__link" href="/en/product?id=picnic-mat">
+            <a class="product-card__link" href="/en/products?type=picnic-mat">
               <span class="product-card__media"><img src="assets/images/product-folding-mat.webp" width="900" height="600" alt="" loading="lazy"></span>
               <span class="product-card__label">Folding<br>Picnic Mat</span>
             </a>
           </li>
           <li class="product-card product-card--blanket">
-            <a class="product-card__link" href="/en/product?id=blanket">
+            <a class="product-card__link" href="/en/products?type=blanket">
               <span class="product-card__media"><img src="assets/images/product-blanket.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">Blanket</span>
             </a>
           </li>
           <li class="product-card product-card--tea-coaster">
-            <a class="product-card__link" href="/en/product?id=coaster">
+            <a class="product-card__link" href="/en/products?type=coaster">
               <span class="product-card__media"><img src="assets/images/product-tea-coaster.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">Tea Coaster</span>
             </a>

@@ -44,7 +44,7 @@
 
       <nav class="gnb" id="globalNav" aria-label="Main menu">
         <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
-             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+             카테고리 아래에는 제품 종류를 표시 → 누르면 종류별 썸네일 목록 (seed.js 의 types 로 갱신, sub.js · syncGnb) -->
         <ul class="gnb__list">
           <li class="gnb__item">
             <a class="gnb__link" href="/en/products">All Products</a>
@@ -52,31 +52,31 @@
           <li class="gnb__item" data-gnb-category="towel">
             <a class="gnb__link" href="/en/products?category=towel">Towels</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=cooling-towel"><span>Cooling Towel</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=sports-towel"><span>Sports Towel</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=cooling-towel"><span>Cooling Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=sports-towel"><span>Sports Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="fashion">
             <a class="gnb__link" href="/en/products?category=fashion">Fashion</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=uniform"><span>Uniform</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=sports-goods"><span>Sports Goods</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=uniform"><span>Uniform</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=sports-goods"><span>Sports Goods</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="lifestyle">
             <a class="gnb__link" href="/en/products?category=lifestyle">Lifestyle</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=mouse-pad"><span>Mouse Pad</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=coaster"><span>Coaster</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=bath-mat"><span>Bath Mat</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=mouse-pad"><span>Mouse Pad</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=coaster"><span>Coaster</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=bath-mat"><span>Bath Mat</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="leisure">
             <a class="gnb__link" href="/en/products?category=leisure">Leisure/Travel</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/en/product?id=blanket"><span>Blanket</span></a></li>
-              <li><a class="gnb__sub-link" href="/en/product?id=picnic-mat"><span>Picnic Mat</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=blanket"><span>Blanket</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/products?type=picnic-mat"><span>Picnic Mat</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item gnb__item--divided">

@@ -42,7 +42,7 @@
 
       <nav class="gnb" id="globalNav" aria-label="주 메뉴">
         <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
-             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+             카테고리 아래에는 제품 종류를 표시 → 누르면 종류별 썸네일 목록 (seed.js 의 types 로 갱신, sub.js · syncGnb) -->
         <ul class="gnb__list">
           <li class="gnb__item">
             <a class="gnb__link" href="/products">전체 제품</a>
@@ -50,31 +50,31 @@
           <li class="gnb__item" data-gnb-category="towel">
             <a class="gnb__link" href="/products?category=towel">타올</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/product?id=cooling-towel"><span>쿨링 타올</span></a></li>
-              <li><a class="gnb__sub-link" href="/product?id=sports-towel"><span>스포츠 타올</span></a></li>
-              <li><a class="gnb__sub-link" href="/product?id=slogan-towel"><span>양면 슬로건</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=cooling-towel"><span>쿨링 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=sports-towel"><span>스포츠 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=slogan-towel"><span>양면 슬로건</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="fashion">
             <a class="gnb__link" href="/products?category=fashion">패션</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/product?id=uniform"><span>유니폼</span></a></li>
-              <li><a class="gnb__sub-link" href="/product?id=sports-goods"><span>스포츠 용품</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=uniform"><span>유니폼</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=sports-goods"><span>스포츠 용품</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="lifestyle">
             <a class="gnb__link" href="/products?category=lifestyle">라이프스타일</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/product?id=mouse-pad"><span>마우스패드</span></a></li>
-              <li><a class="gnb__sub-link" href="/product?id=coaster"><span>코스터</span></a></li>
-              <li><a class="gnb__sub-link" href="/product?id=bath-mat"><span>발매트</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=mouse-pad"><span>마우스패드</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=coaster"><span>코스터</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=bath-mat"><span>발매트</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item" data-gnb-category="leisure">
             <a class="gnb__link" href="/products?category=leisure">여가/트래블</a>
             <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/product?id=blanket"><span>담요</span></a></li>
-              <li><a class="gnb__sub-link" href="/product?id=picnic-mat"><span>피크닉매트</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=blanket"><span>담요</span></a></li>
+              <li><a class="gnb__sub-link" href="/products?type=picnic-mat"><span>피크닉매트</span></a></li>
             </ul></div>
           </li>
           <li class="gnb__item gnb__item--divided">
@@ -116,11 +116,10 @@
 
   <main id="main">
     <!-- ================= Hero ================= -->
-    <!-- 슬라이드 배너: 오른쪽 → 왼쪽 자동 전환 (animation.js · initHeroSlider) -->
-    <section class="hero" aria-roledescription="carousel" aria-label="메인 배너" data-hero-slider>
+    <!-- 메인 배너 1장 고정 (배너를 누르면 버튼과 같은 페이지로 이동) -->
+    <section class="hero" aria-label="메인 배너" data-hero-slider>
       <div class="hero__track">
-        <!-- 배너 1 -->
-        <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+        <div class="hero__slide">
           <div class="hero__inner">
             <div class="hero__text">
               <h1 class="hero__title">기술에 집중하고,<br>품질로 신뢰를 쌓다.</h1>
@@ -129,20 +128,6 @@
             </div>
             <figure class="hero__visual">
               <img src="assets/images/core-technology.webp" width="670" height="502" alt="디피로드 디지털 프린팅 스카프 제품">
-            </figure>
-          </div>
-        </div>
-
-        <!-- 배너 2 -->
-        <div class="hero__slide hero__slide--transfer" role="group" aria-roledescription="slide" aria-label="2 / 2">
-          <div class="hero__inner">
-            <div class="hero__text">
-              <h2 class="hero__title">선명한 표현을 위한<br>소재의 차이</h2>
-              <p class="hero__desc">다양한 용도와 작업 조건에 맞춘 디피로드의 전사지 솔루션</p>
-              <a class="btn-line hero__btn" href="/transfer-paper">전사지 소개&nbsp;&nbsp;→</a>
-            </div>
-            <figure class="hero__visual">
-              <img src="assets/images/sub/hero-transfer.webp" width="1672" height="941" alt="전사지에 디지털 프린팅하는 인쇄기">
             </figure>
           </div>
         </div>
@@ -158,7 +143,7 @@
         <!-- Figma: Group 52 — 카드 Hover 시 Smart Animate(0.6s, Ease Out) -->
         <ul class="product-grid">
           <li class="product-card product-card--slogan-towel">
-            <a class="product-card__link" href="/product?id=slogan-towel">
+            <a class="product-card__link" href="/products?type=slogan-towel">
               <span class="product-card__media"><img src="assets/images/product-slogan-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">양면 슬로건</span>
             </a>
@@ -170,25 +155,25 @@
             </a>
           </li>
           <li class="product-card product-card--bath-mat-rug">
-            <a class="product-card__link" href="/product?id=bath-mat">
+            <a class="product-card__link" href="/products?type=bath-mat">
               <span class="product-card__media"><img src="assets/images/product-bath-mat-rug.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">발매트 러그</span>
             </a>
           </li>
           <li class="product-card product-card--folding-mat">
-            <a class="product-card__link" href="/product?id=picnic-mat">
+            <a class="product-card__link" href="/products?type=picnic-mat">
               <span class="product-card__media"><img src="assets/images/product-folding-mat.webp" width="900" height="600" alt="" loading="lazy"></span>
               <span class="product-card__label">접이식<br>돗자리 폴딩</span>
             </a>
           </li>
           <li class="product-card product-card--blanket">
-            <a class="product-card__link" href="/product?id=blanket">
+            <a class="product-card__link" href="/products?type=blanket">
               <span class="product-card__media"><img src="assets/images/product-blanket.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">담요</span>
             </a>
           </li>
           <li class="product-card product-card--tea-coaster">
-            <a class="product-card__link" href="/product?id=coaster">
+            <a class="product-card__link" href="/products?type=coaster">
               <span class="product-card__media"><img src="assets/images/product-tea-coaster.webp" width="900" height="900" alt="" loading="lazy"></span>
               <span class="product-card__label">티코스터</span>
             </a>

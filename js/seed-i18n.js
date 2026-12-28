@@ -203,11 +203,14 @@
     var t = CATEGORY[c.key];
     c.i18n = { ja: { name: t[0], intro: INTRO.ja }, en: { name: t[1], intro: INTRO.en } };
   });
+  seed.types.forEach(function (t) { t.i18n = { ja: { name: PRODUCT[t.key][0] }, en: { name: PRODUCT[t.key][1] } }; });
   seed.products.forEach(function (p) {
+    if (!p.sampleNo && !PRODUCT[p.id]) return;      // 번역이 없는 제품은 한국어로 표시
     p.i18n = {};
     ["ja", "en"].forEach(function (lang, i) {
-      p.i18n[lang] = Object.assign({ name: PRODUCT[p.id][i], summary: "", description: "", specs: [], detail_blocks: [] },
-        clone(seed.guidesI18n[lang]), p.id === "cooling-towel" ? clone(COOLING[lang]) : SAMPLE[lang](PRODUCT[p.id][i]));
+      var name = p.sampleNo ? PRODUCT[p.type][i] + " " + p.sampleNo + ["（例）", " (Sample)"][i] : PRODUCT[p.id][i];
+      p.i18n[lang] = Object.assign({ name: name, summary: "", description: "", specs: [], detail_blocks: [] },
+        clone(seed.guidesI18n[lang]), p.id === "cooling-towel" ? clone(COOLING[lang]) : SAMPLE[lang](name));
     });
   });
   seed.notices.forEach(function (n) {

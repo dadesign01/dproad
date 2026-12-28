@@ -136,8 +136,15 @@
   function initHeroSlider(root) {
     var track = root.querySelector(".hero__track");
     if (!track) return;
+    // 배너 어디를 눌러도 버튼과 같은 페이지로 이동
+    track.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return;
+      var slide = event.target.closest(".hero__slide");
+      if (slide) slide.querySelector(".hero__btn").click();
+    });
+
     var slides = Array.prototype.slice.call(track.children);
-    if (slides.length < 2) return;
+    if (slides.length < 2) return;      // 배너가 1장이면 움직이지 않음 (2장 이상 넣으면 자동으로 슬라이드)
 
     // 무한 루프용 복제 슬라이드 (보조기기·키보드에서는 제외)
     var clone = slides[0].cloneNode(true);
@@ -196,13 +203,6 @@
     root.addEventListener("focusin", function () { isHovered = true; window.clearTimeout(timer); });
     root.addEventListener("focusout", function () { isHovered = false; schedule(); });
     document.addEventListener("visibilitychange", schedule);
-
-    // 배너 어디를 눌러도 버튼과 같은 페이지로 이동
-    track.addEventListener("click", function (event) {
-      if (event.target.closest("a")) return;
-      var slide = event.target.closest(".hero__slide");
-      if (slide) slide.querySelector(".hero__btn").click();
-    });
 
     moveTo(0, false);
     setActive();

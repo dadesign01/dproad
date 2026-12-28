@@ -63,23 +63,26 @@
   }
 
   /* -------------------------------------------------------
-     GNB: 카테고리 이름과 그 아래 제품을 등록된 데이터로 갱신
-     (관리자 페이지에서 제품을 등록·삭제하면 메뉴에도 반영. 실패하면 HTML에 있는 기본 메뉴 유지)
+     GNB: 카테고리 이름과 그 아래 제품 종류를 등록된 데이터로 갱신
+     (실패하면 HTML에 있는 기본 메뉴 유지)
   ------------------------------------------------------- */
   function productUrl(p) { return T.base + "/product?id=" + encodeURIComponent(p.id); }
 
+  function typeUrl(t) { return T.base + "/products?type=" + encodeURIComponent(t.key); }
+  function typeOf(p) { return p.type || p.id; }
+
   function syncGnb() {
-    Promise.all([DStore.categories(), DStore.menuProducts()]).then(function (r) {
+    Promise.all([DStore.categories(), DStore.types()]).then(function (r) {
       if (!r[0].length) return;
       $$("[data-gnb-category]").forEach(function (item) {
         var key = item.dataset.gnbCategory;
         var category = r[0].find(function (c) { return c.key === key; });
         if (!category) return;
-        var rows = r[1].filter(function (p) { return p.category === key; });
+        var rows = r[1].filter(function (t) { return t.category === key; });
         $(".gnb__link", item).textContent = category.name;
         $(".gnb__sub", item).hidden = !rows.length;
-        $(".gnb__sub-list", item).replaceChildren.apply($(".gnb__sub-list", item), rows.map(function (p) {
-          return el("li", {}, el("a", { class: "gnb__sub-link", href: productUrl(p) }, el("span", {}, p.name)));
+        $(".gnb__sub-list", item).replaceChildren.apply($(".gnb__sub-list", item), rows.map(function (t) {
+          return el("li", {}, el("a", { class: "gnb__sub-link", href: typeUrl(t) }, el("span", {}, t.name)));
         }));
       });
       window.DPROAD_alignSubMenus();
@@ -87,34 +90,49 @@
   }
 
   /* -------------------------------------------------------
-     제품 목록
-     /products                 전체 제품 — 카테고리별 대제목 아래에 나열
-     /products?category=towel  해당 카테고리만
+     제품 목록 (썸네일을 누르면 다음 단계로 이동)
+     /products                   전체 제품 — 카테고리별 대제목 아래에 제품 종류를 나열
+     /products?category=towel    해당 카테고리의 제품 종류
+     /products?type=sports-towel 해당 종류의 제품 → 누르면 상세페이지
   ------------------------------------------------------- */
-  function productGrid(rows) {
-    return el("ul", { class: "lineup-grid" }, rows.map(function (p) {
-      var image = p.images[0];
-      return el("li", { "data-aos": "fade-up" }, el("a", { class: "lineup-card", href: productUrl(p) }, [
-        el("span", { class: "lineup-card__thumb", style: imageStyle(image) }, imageNode(image, "", true)),
-        el("span", { class: "lineup-card__name" }, p.name)
+  // cards: [{ name, href, image }]
+  function thumbGrid(cards) {
+    return el("ul", { class: "lineup-grid" }, cards.map(function (c) {
+      return el("li", { "data-aos": "fade-up" }, el("a", { class: "lineup-card", href: c.href }, [
+        el("span", { class: "lineup-card__thumb", style: imageStyle(c.image) }, imageNode(c.image, "", true)),
+        el("span", { class: "lineup-card__name" }, c.name)
       ]));
     }));
   }
 
   function pageProducts() {
     var box = $("[data-product-list]");
-    var key = params.get("category");
-    Promise.all([DStore.categories(), DStore.products(key)]).then(function (r) {
-      var category = key ? r[0].find(function (c) { return c.key === key; }) : { name: T.all, intro: T.allIntro };
-      if (!category) { showState(box, T.noCategory, { href: T.base + "/products", text: T.all }); return; }
-      $("[data-category-name]").textContent = category.name;
+    var typeKey = params.get("type"), key = params.get("category");
+    Promise.all([DStore.categories(), DStore.types(), DStore.products()]).then(function (r) {
+      var categories = r[0], types = r[1], products = r[2];
+      function productsOf(t) { return products.filter(function (p) { return typeOf(p) === t.key; }); }
+      function typeGrid(category) {
+        return thumbGrid(types.filter(function (t) { return t.category === category.key; }).map(function (t) {
+          var first = productsOf(t)[0];      // 종류의 대표 이미지 = 첫 번째 제품
+          return { name: t.name, href: typeUrl(t), image: first && first.images[0] };
+        }));
+      }
+      function byKey(rows, k) { return rows.find(function (row) { return row.key === k; }); }
+
+      var type = typeKey ? byKey(types, typeKey) : null;
+      var category = type ? byKey(categories, type.category) : key ? byKey(categories, key) : { name: T.all, intro: T.allIntro };
+      if ((typeKey && !type) || !category) { showState(box, T.noCategory, { href: T.base + "/products", text: T.all }); return; }
+      $("[data-category-name]").textContent = (type || category).name;
       $("[data-category-intro]").textContent = category.intro;
-      document.title = category.name + " | " + T.lineup + " | DPROAD";
-      if (!r[1].length) { showState(box, T.noProducts); return; }
-      if (key) box.replaceChildren(productGrid(r[1]));
-      else box.replaceChildren.apply(box, r[0].map(function (c) {
-        var rows = r[1].filter(function (p) { return p.category === c.key; });
-        return rows.length ? el("section", { class: "lineup-group", id: c.key }, [el("h2", { class: "lineup-group__title" }, c.name), productGrid(rows)]) : "";
+      document.title = (type || category).name + " | " + T.lineup + " | DPROAD";
+
+      if (type) {
+        var rows = productsOf(type);
+        if (!rows.length) { showState(box, T.noProducts); return; }
+        box.replaceChildren(thumbGrid(rows.map(function (p) { return { name: p.name, href: productUrl(p), image: p.images[0] }; })));
+      } else if (key) box.replaceChildren(typeGrid(category));
+      else box.replaceChildren.apply(box, categories.map(function (c) {
+        return el("section", { class: "lineup-group", id: c.key }, [el("h2", { class: "lineup-group__title" }, c.name), typeGrid(c)]);
       }));
       refreshAos();
     }).catch(loadError(box));

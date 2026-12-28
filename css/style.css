@@ -33,6 +33,7 @@
   --color-white: #ffffff;
   --color-bar: #f6f7fa;         /* GNB 메뉴 띠 */
   --color-bar-line: #e3e5ec;
+  --color-sub-line: #c9cedd;
   --color-highlight: rgba(1, 8, 135, 0.1);
   --color-grid-line: rgba(1, 8, 135, 0.06);
   --color-copyright: rgba(1, 8, 135, 0.31);
@@ -377,6 +378,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   left: 0;
   right: 0;
   background: var(--color-bar);
+  border-top: 1px solid var(--color-sub-line);      /* 메뉴 띠와 서브메뉴 사이 구분선 */
   border-bottom: 1px solid var(--color-bar-line);
   box-shadow: 0 6px 14px rgba(13, 18, 51, 0.06);
   clip-path: inset(0 0 100% 0);

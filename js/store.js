@@ -192,11 +192,8 @@
         return rows.filter(function (p) { return (!category || p.category === category) && (includeHidden || p.published); }).sort(bySort).map(localize);
       });
     },
-    // GNB 용: 이름만 가볍게
-    menuProducts: function () {
-      if (remote) return rest("products?select=id,category,name,i18n&published=eq.true&order=category,sort").then(localizeAll);
-      return DStore.products();
-    },
+    // 제품 종류 (메뉴의 서브메뉴) — seed.js 의 types
+    types: function () { return Promise.resolve(clone(seed.types)).then(localizeAll); },
     product: function (id) {
       if (remote) return rest("products?published=eq.true&id=" + eq(id)).then(function (r) { return localize(r[0]) || null; });
       return DStore.products().then(function (rows) { return rows.find(function (p) { return p.id === id; }) || null; });

@@ -75,6 +75,22 @@
       { key: "leisure", name: "여가/트래블", intro: INTRO, sort: 4 }
     ],
 
+    // 제품 종류 = 메뉴의 서브메뉴. 누르면 이 종류(type)에 속한 제품이 썸네일로 나열됩니다. (/products?type=sports-towel)
+    types: [
+      { key: "cooling-towel", category: "towel", name: "쿨링 타올" },
+      { key: "sports-towel", category: "towel", name: "스포츠 타올" },
+      { key: "slogan-towel", category: "towel", name: "양면 슬로건" },
+      { key: "uniform", category: "fashion", name: "유니폼" },
+      { key: "sports-goods", category: "fashion", name: "스포츠 용품" },
+      { key: "mouse-pad", category: "lifestyle", name: "마우스패드" },
+      { key: "coaster", category: "lifestyle", name: "코스터" },
+      { key: "bath-mat", category: "lifestyle", name: "발매트" },
+      { key: "blanket", category: "leisure", name: "담요" },
+      { key: "picnic-mat", category: "leisure", name: "피크닉매트" }
+    ],
+
+    // 제품. 같은 종류를 추가하려면 extra 에 type 을 적습니다. 예) product("sports-towel-a", "towel", "제품명", [cover("사진.webp")], 2, { type: "sports-towel" })
+    // type 이 없으면 id 와 같은 종류의 대표 제품입니다.
     products: [
       product("cooling-towel", "towel", "쿨링 타올", [
         { src: IMG + "sub/cooling-towel-1.webp", fit: "contain", bg: "#f8f6d3" },
@@ -139,4 +155,16 @@
       history(2011, ["디피로드 설립", "일본 프로모션용품 수출"])
     ]
   };
+
+  // 썸네일 목록 확인용 예시 제품: 종류마다 SAMPLE_COUNT 개가 되도록 채움 (실제 제품을 등록하면 0 으로 바꿔주세요)
+  var SAMPLE_COUNT = 6;
+  var seed = window.DPROAD_SEED;
+  seed.products.forEach(function (p) { p.type = p.type || p.id; });
+  seed.types.forEach(function (t) {
+    var count = seed.products.filter(function (p) { return p.type === t.key; }).length;
+    for (var i = count + 1; i <= SAMPLE_COUNT; i += 1) {
+      var name = t.name + " " + i + " (예시)";
+      seed.products.push(product(t.key + "-sample-" + i, t.category, name, [], 100 + i, Object.assign(sample(name), { type: t.key, sampleNo: i })));
+    }
+  });
 })();
