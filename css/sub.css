@@ -125,11 +125,10 @@
 .lineup-group { scroll-margin-top: calc(var(--header-height) + 1.5rem); }
 .lineup-group + .lineup-group { margin-top: clamp(4rem, 8.3vw, 10rem); }
 .lineup-group__title {
-  padding-bottom: clamp(0.75rem, 1.25vw, 1.5rem);
-  border-bottom: 2px solid var(--color-primary);
-  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
-  font-weight: 700;
-  color: var(--color-primary);
+  padding-bottom: 0;
+  font-size: var(--fs-lead);          /* 1920 기준 24px */
+  font-weight: 500;
+  color: var(--color-text-dark);      /* #1c1c1c */
 }
 .lineup-group .lineup-grid { margin-top: clamp(1.25rem, 2.1vw, 2.5rem); }
 .no-image { display: grid; place-items: center; width: 100%; height: 100%; font-size: 1rem; color: #9a9fb0; }   /* 이미지 등록 전 */
