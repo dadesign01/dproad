@@ -168,10 +168,12 @@
 .gallery__stage {
   position: relative;
   overflow: hidden;
+  display: block;
+  place-items: normal;
   aspect-ratio: 1;
   border-radius: 16px;
 }
-.gallery__track { display: flex; height: 100%; }
+.gallery__track { display: flex; width: 100%; height: 100%; }     /* 배경색이 이미지 영역 전체를 채우도록 항상 100% */
 .gallery__slide {
   display: grid;
   place-items: center;
@@ -366,7 +368,10 @@
   text-align: center;
   color: var(--color-primary);
 }
-.feature-grid svg { width: clamp(3.25rem, 5.2vw, 6.25rem); height: clamp(3.25rem, 5.2vw, 6.25rem); fill: currentColor; }
+.feature-grid svg { width: clamp(3.25rem, 5.2vw, 6.25rem); height: clamp(3.25rem, 5.2vw, 6.25rem); overflow: visible; fill: currentColor; }
+/* 사각형들이 한 줄로 서 있다가 → 제자리로 이동해 아이콘 모양이 됨 (--from 은 sub.js 에서 계산) */
+.feature-grid rect { transform: var(--from); }
+.feature-grid li.is-play rect { transform: none; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1) calc(0.35s + var(--i) * 0.06s); }
 
 .sizes { padding-block: clamp(4rem, 6.3vw, 7.5625rem) clamp(4rem, 8vw, 10rem); }
 .sizes__table { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1rem, 2.08vw, 2.5rem); margin-top: clamp(1.25rem, 1.67vw, 2rem); }
@@ -581,7 +586,13 @@ textarea.input { display: block; min-height: 200px; padding-block: 16px; line-he
 .factory { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 732fr); gap: 1.5rem; }
 .factory img { width: 100%; aspect-ratio: 732 / 415; object-fit: cover; }
 .materials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 60.5%; margin: clamp(1.5rem, 3.4vw, 4.0625rem) 0 0 auto; }
-.materials img { width: 100%; }
+.materials img { width: 100%; opacity: 0; transform: translateY(70px); }
+/* 왼쪽부터 순서대로 올라옴 */
+.materials.is-play img { opacity: 1; transform: none; transition: opacity 0.7s var(--ease-figma-out) var(--d), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d); }
+.materials img:nth-child(1) { --d: 0.3s; }
+.materials img:nth-child(2) { --d: 0.5s; }
+.materials img:nth-child(3) { --d: 0.7s; }
+.materials img:nth-child(4) { --d: 0.9s; }
 .patents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.5rem, 1.7vw, 2rem); width: 70.3%; margin: clamp(2rem, 3.6vw, 4.3125rem) 0 0 auto; }
 .patents img { width: 100%; }
 
@@ -602,7 +613,6 @@ textarea.input { display: block; min-height: 200px; padding-block: 16px; line-he
 .certs .tl-line { top: 44px; left: 8px; width: 100%; height: 2px; }
 .certs li:last-child .tl-line { width: calc(100% - 8px); }
 .certs .tl-line::before { transform: scaleX(0); transform-origin: left; }
-.certs li:last-child .tl-line::before,
 .certs li:last-child .tl-line::after { display: none; }
 .certs .tl-line::after { top: -7px; left: -8px; }
 .certs.is-play time { color: var(--color-primary); transition: color 0.35s ease-out var(--on); }
@@ -614,6 +624,9 @@ textarea.input { display: block; min-height: 200px; padding-block: 16px; line-he
 
 /* 탭2: 맞춤 굿즈 제작 */
 .goods-intro { display: grid; grid-template-columns: minmax(0, 1fr) clamp(9rem, 20.4vw, 24.5rem); align-items: start; gap: 1.5rem; padding-top: clamp(3rem, 8vw, 9.6875rem); }
+/* 유니폼: 흐림 → 선명 */
+.goods-intro img { filter: blur(28px); opacity: 0.35; }
+.goods-intro.is-play img { filter: blur(0); opacity: 1; transition: filter 1.6s var(--ease-figma-out) 0.4s, opacity 1.2s var(--ease-figma-out) 0.4s; }
 .goods-intro .panel__text { padding-top: clamp(0rem, 6vw, 7.1875rem); }
 .goods-band { margin-top: clamp(2rem, 8.8vw, 10.5625rem); background: var(--color-surface); }
 .goods-band ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 25px; }
@@ -672,6 +685,8 @@ textarea.input { display: block; min-height: 200px; padding-block: 16px; line-he
 .step__label span { color: var(--color-primary); }
 .step__name { margin-top: 13px; font-size: var(--fs-body); font-weight: 700; }
 .step__desc { margin-top: clamp(1.25rem, 2.24vw, 2.6875rem); font-size: var(--fs-small); color: #6d6d79; }
+/* STEP 01 → 04 순서대로 활성 (sub.js 가 .step--now 를 옮김) */
+.step, .step__dots i, .step__label span, .step__desc { transition: background-color 0.45s var(--ease-figma-out), color 0.45s var(--ease-figma-out); }
 .step--now { background: var(--color-primary); color: var(--color-white); }
 .step--now .step__dots i { background: var(--color-orange); }
 .step--now .step__label span { color: inherit; }

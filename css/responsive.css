@@ -64,7 +64,7 @@
   .cta__desc { font-size: 18px; }
   .cta__btn { margin-top: 32px; height: 48px; font-size: 18px; }
 
-  .site-footer__inner { padding: 72px var(--gutter) 100px; }
+  .site-footer__inner { padding: 72px var(--gutter) 160px; }      /* 하단: 고정 버튼과 주소가 겹치지 않도록 */
   .footer-slogan { font-size: 60px; line-height: 68px; }
   .footer-slogan__highlight::before { top: 2px; bottom: -4px; border-width: 3px; }
   .footer-slogan__dot--start { top: -6px; left: -3.5px; }
@@ -109,9 +109,8 @@
     background: #404040;
     transition-property: transform, opacity;
   }
-  .site-header.is-on-hero .menu-toggle__bar { background: var(--color-white); }
 
-  /* 메뉴 오버레이(네이비)가 열리면 헤더는 다시 흰색 글자 + 블러 숨김 */
+  /* 메뉴 오버레이(네이비)가 열리면 헤더는 다시 흰색 글자 + 흰 배경 숨김 */
   .is-menu-open .site-header::before { opacity: 0; }
   .is-menu-open .site-header .site-header__logo,
   .is-menu-open .site-header .lang-switch__current { color: var(--color-white); }
@@ -191,7 +190,7 @@
   .cta__desc { font-size: 16px; }
 
   /* Footer → 세로 배치 */
-  .site-footer__inner { flex-direction: column; align-items: flex-start; gap: 48px; padding: 64px var(--gutter) 72px calc(var(--gutter) + 8px); }
+  .site-footer__inner { flex-direction: column; align-items: flex-start; gap: 48px; padding: 64px var(--gutter) 136px calc(var(--gutter) + 8px); }
   .footer-slogan { font-size: 52px; line-height: 60px; }
   .footer-info { text-align: left; }
 }
@@ -233,7 +232,9 @@
   .cta__desc { font-size: 14px; }
   .cta__btn { min-width: 128px; height: 44px; font-size: 16px; }
 
-  .site-footer__inner { padding-top: 48px; padding-bottom: 56px; }
+  .site-footer__inner { padding-top: 48px; padding-bottom: 128px; }
+  .quick { right: 16px; bottom: 16px; gap: 6px; }
+  .quick__button { width: 50px; height: 50px; font-size: 12px; }
   .footer-slogan { font-size: 40px; line-height: 46px; }
   .footer-slogan__highlight { padding: 0 10px; margin-left: -10px; }
   .footer-slogan__highlight::before { top: 1px; bottom: -3px; border-width: 2px; }

@@ -131,15 +131,11 @@
      헤더 숨김 / 나타남
      - 아래로 스크롤: 위로 사라짐
      - 위로 스크롤 / 마우스가 헤더 영역(화면 상단)에 오면: 위에서 나타남
-     - 맨 위가 아니면 로고 줄 뒤만 블러(.is-scrolled)
-     - 로고 줄이 네이비 배너 위에 떠 있으면 로고·언어 글자 흰색(.is-on-hero)
   ------------------------------------------------------- */
   var header = document.getElementById("siteHeader");
-  var hero = document.querySelector(".hero");
 
   if (header) {
     var SCROLL_THRESHOLD = 4;      // 미세한 스크롤 떨림 무시(px)
-    var LOGO_Y = 40;               // 로고가 놓인 높이(px) — 이 지점이 배너 위인지로 글자색 결정
     var lastY = window.pageYOffset;
     var direction = "up";
     var isPointerInHeader = false;
@@ -159,9 +155,6 @@
     var updateOnScroll = function () {
       ticking = false;
       var y = Math.max(0, window.pageYOffset);
-      header.classList.toggle("is-scrolled", y > 0);
-      var box = hero ? hero.getBoundingClientRect() : null;
-      header.classList.toggle("is-on-hero", !!box && box.top < LOGO_Y && box.bottom > LOGO_Y);
 
       if (y <= headerHeight()) {
         direction = "up";
@@ -202,4 +195,14 @@
 
     updateOnScroll();
   }
+
+  /* -------------------------------------------------------
+     우측 하단 TOP 버튼
+  ------------------------------------------------------- */
+  document.querySelectorAll("[data-scroll-top]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+    });
+  });
 })();

@@ -16,7 +16,6 @@
 .site-header {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* 스크롤 시 블러·글자색이 부드럽게 전환 */
 .site-header::before { transition: opacity 0.3s var(--ease-figma-out); }
 .site-header__logo,
 .lang-switch__current,
@@ -32,7 +31,6 @@
 .gnb__item:hover .gnb__sub,
 .gnb__item:focus-within .gnb__sub { transition-delay: 0s; }
 .gnb__sub-link { transition-duration: 0.25s; }
-.gnb__sub-link span { transition: background-size 0.25s var(--ease-figma-out); }
 
 /* 언어 선택 드롭다운 */
 .lang-switch__panel {

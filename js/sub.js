@@ -53,6 +53,15 @@
     }, { rootMargin: "0px 0px -" + Math.round((ratio || 0.2) * 100) + "% 0px" });
     io.observe(node);
   }
+  // 절반 이상 보일 때 한 번 실행 (화면보다 긴 요소는 화면의 절반을 채웠을 때)
+  function onHalfView(node, callback) {
+    if (!("IntersectionObserver" in window)) { callback(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      var e = entries[0], view = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+      if (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= view * 0.5) { io.disconnect(); callback(); }
+    }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1] });
+    io.observe(node);
+  }
   // 화면에 보이는 동안에만 반복 실행
   function loopInView(node, step, delay) {
     var timer = null, visible = false;
@@ -196,7 +205,6 @@
       return el("div", { class: "gallery__slide", style: imageStyle(im) }, imageNode(im, p.name + (count > 1 ? " " + (i + 1) : "")));
     }));
     var stage = el("div", { class: "gallery__stage thumb" }, track);
-    stage.style.display = "block";
     var box = el("div", { class: "gallery" }, stage);
     if (count < 2) return box;
 
@@ -419,10 +427,36 @@
   }
 
   /* -------------------------------------------------------
+     전사지 소개 (/transfer-paper) — 특장점 아이콘
+     아이콘을 이루는 사각형들이 가로 한 줄 → 제자리로 이동
+  ------------------------------------------------------- */
+  function pageTransferPaper() {
+    $$(".feature-grid li").forEach(function (li) {
+      var svg = $("svg", li), path = $("path", svg), cells = [], SIZE = 20, GAP = 6;
+      path.getAttribute("d").replace(/M(\d+) (\d+)/g, function (_, x, y) { cells.push({ x: Number(x), y: Number(y) }); });
+      // 칸이 좁은 모바일에서는 줄이 칸을 넘지 않도록 사각형을 작게 시작
+      var unit = 100 / svg.getBoundingClientRect().width;
+      var scale = Math.min(1, li.getBoundingClientRect().width * 0.88 * unit / (cells.length * (SIZE + GAP)));
+      var step = (SIZE + GAP) * scale, left = 50 - (step * cells.length - GAP * scale) / 2;
+      cells.forEach(function (c, i) {
+        var rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("x", c.x); rect.setAttribute("y", c.y);
+        rect.setAttribute("width", SIZE); rect.setAttribute("height", SIZE);
+        rect.style.setProperty("--i", i);
+        rect.style.setProperty("--from", "translate(" + (left + step * i - c.x * scale) + "px, " + (50 - SIZE * scale / 2 - c.y * scale) + "px) scale(" + scale + ")");
+        svg.append(rect);
+      });
+      path.remove();
+      onHalfView(li, function () { li.classList.add("is-play"); });
+    });
+  }
+
+  /* -------------------------------------------------------
      기업 경쟁력 (/competitiveness#production | #goods | #business)
   ------------------------------------------------------- */
   function pageCompetitiveness() {
-    $$(".reveal").forEach(function (n) { onView(n.parentElement, function () { n.classList.add("is-in"); }); });
+    // 01·02·03 모두 이미지가 화면에 충분히 들어왔을 때 같은 방식으로 펼쳐짐
+    $$(".reveal").forEach(function (n) { onHalfView(n.parentElement, function () { n.classList.add("is-in"); }); });
 
     var tabs = $$(".tabs__button");
     function select(id, focus) {
@@ -447,9 +481,19 @@
     select(fromHash);
     if (tabs.some(function (t) { return t.dataset.tab === fromHash; })) $(".tabs").scrollIntoView();
 
-    [".certs", ".world-map"].forEach(function (s) { onView($(s), function () { $(s).classList.add("is-play"); }, 0.3); });
+    [".materials", ".goods-intro", ".certs", ".world-map"].forEach(function (s) { onView($(s), function () { $(s).classList.add("is-play"); }, 0.3); });
     initReel($(".reel"));
     initCarousel($(".goods-carousel"));
+    initSteps($(".steps"));
+  }
+
+  // STEP 01 → 02 → 03 → 04 순서대로 활성, 04 에서 잠시 머문 뒤 반복
+  function initSteps(list) {
+    var steps = $$(".step", list), at = 0;
+    if (reducedMotion) return;                 // HTML 기본 상태(04 활성) 유지
+    function show() { steps.forEach(function (s, i) { s.classList.toggle("step--now", i === at); }); }
+    show();
+    loopInView(list, function () { at = (at + 1) % steps.length; show(); }, function () { return at === steps.length - 1 ? 2600 : 1100; });
   }
 
   // 제작 품목 롤링: 0.6초 정지 + 0.4초 회전 (Figma)
@@ -550,7 +594,7 @@
 
   var pages = {
     products: pageProducts, product: pageProduct, inquiry: pageInquiry, notice: pageNotice,
-    "notice-view": pageNoticeView, competitiveness: pageCompetitiveness, about: pageAbout
+    "notice-view": pageNoticeView, competitiveness: pageCompetitiveness, transfer: pageTransferPaper, about: pageAbout
   };
   syncGnb();
   var page = pages[document.body.dataset.page];

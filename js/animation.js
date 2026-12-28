@@ -60,7 +60,7 @@
 
     // 경과 시간 → 현재 단계 인덱스
     function getStepIndex(elapsed) {
-      var t = elapsed % CYCLE;
+      var t = Math.max(0, elapsed) % CYCLE;
       for (var i = 0; i < CORE_STEPS.length; i++) {
         if (t < CORE_STEPS[i].duration) return i;
         t -= CORE_STEPS[i].duration;
@@ -99,6 +99,17 @@
       if (isInView && isPageVisible) start();
       else stop();
     }
+
+    // 탭 클릭: 해당 배너로 0.5초 전환한 뒤, 그 배너부터 진행 바가 이어서 채워짐
+    function goTo(slide) {
+      var target = CORE_STEPS.findIndex(function (s) { return s.slide === slide && s.duration === 500; });
+      pausedElapsed = CORE_STEPS.slice(0, target).reduce(function (sum, s) { return sum + s.duration; }, 0);
+      stepIndex = -1;
+      startTime = performance.now() - pausedElapsed;
+    }
+    root.querySelectorAll("[data-core-go]").forEach(function (button) {
+      button.addEventListener("click", function () { goTo(Number(button.getAttribute("data-core-go"))); });
+    });
 
     // 초기 상태(기본 베리언트) 렌더 — 트랜지션 없이
     root.style.setProperty("--core-duration", "0ms");
