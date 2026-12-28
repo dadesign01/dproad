@@ -136,6 +136,7 @@
 
   if (header) {
     var SCROLL_THRESHOLD = 4;      // 미세한 스크롤 떨림 무시(px)
+    var fullscreen = document.querySelector("[data-fullscreen]");
     var lastY = window.pageYOffset;
     var direction = "up";
     var isPointerInHeader = false;
@@ -155,6 +156,17 @@
     var updateOnScroll = function () {
       ticking = false;
       var y = Math.max(0, window.pageYOffset);
+
+      // 전체 화면 고정 영역(연혁)이 떠 있는 동안에는 헤더를 숨겨 둠
+      if (fullscreen) {
+        var box = fullscreen.getBoundingClientRect();
+        if (box.top <= 1 && box.bottom >= window.innerHeight - 1) {
+          direction = "down";
+          hideHeader();
+          lastY = y;
+          return;
+        }
+      }
 
       if (y <= headerHeight()) {
         direction = "up";

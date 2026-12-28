@@ -137,10 +137,12 @@
       <p class="about-word__related"><strong>関連語</strong> <a href="/jp/competitiveness">Digital printing(DTP, DDP)</a> <a href="/jp/transfer-paper">Transfer paper</a> <a href="/jp/competitiveness#production">Fabrics for printing</a> <a href="/jp/competitiveness#production">Coating solution</a></p>
     </section>
 
-    <!-- 연혁: 화면에 들어오면 위에서부터 순차 활성 -->
-    <section class="history" aria-labelledby="historyTitle">
+    <!-- 연혁: 화면 상단에 닿으면 고정 → 스크롤 한 번에 한 연도씩 이동 (sub.js · initHistory) -->
+    <section class="history" data-fullscreen aria-labelledby="historyTitle">
+      <div class="history__pin">
       <div class="history__watermark" aria-hidden="true"><span>DPROAD</span></div>
       <h2 class="history__title" id="historyTitle">BRAND HISTORY</h2>
+      <div class="history__window">
       <ol class="history__list">
           <li style="--i:0"><h3 class="history__year">2025</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">デジタルプリント用品（インク、転写紙、転写用生地など）を国内外へ多数供給・輸出</li><li style="--j:1">デジタルプリント完成品のOEM製作</li><li style="--j:2">日本（計20回以上）、香港、中国、ベトナム、オーストラリア、ロシアなど、多くの国の展示会に毎年出展</li></ul></li>
           <li style="--i:1"><h3 class="history__year">2020</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">国の支援事業（スマートファクトリー、輸出バウチャーなど）を実施</li></ul></li>
@@ -153,6 +155,8 @@
           <li style="--i:8"><h3 class="history__year">2012</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">商標登録（織物、タオルなど）</li></ul></li>
           <li style="--i:9"><h3 class="history__year">2011</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">DPROAD設立</li><li style="--j:1">日本へプロモーション用品を輸出</li></ul></li>
       </ol>
+      </div>
+      </div>
     </section>
 
     <!-- 브랜드 메시지 -->

@@ -537,6 +537,7 @@
   ------------------------------------------------------- */
   function pageAbout() {
     var history = $(".history__list");
+    var timeline = initHistory($(".history"));
     // 연혁: 관리자 페이지에 등록된 내용으로 표시 (불러오지 못하면 HTML에 있는 기본 연혁 유지)
     DStore.history().then(function (rows) {
       if (!rows.length) return;
@@ -546,9 +547,8 @@
           el("ul", { class: "history__items" }, h.items.map(function (text, j) { return el("li", { style: "--j:" + j }, text); }))
         ]);
       }));
-      refreshAos();
+      timeline.refresh();
     }).catch(function (err) { console.error(err); });
-    onView(history, function () { history.classList.add("is-play"); }, 0.4);
     var closing = $(".closing");
     onView(closing, function () { closing.classList.add("is-play"); }, 0.4);
     var we = $(".we-are");
@@ -557,6 +557,160 @@
       onView(we, shuffle, 0.3);
       we.addEventListener("mouseenter", shuffle);
     }
+  }
+
+  /* 연혁: 영역 상단이 화면 상단에 닿으면 고정 → 스크롤(휠·스와이프·방향키) 한 번에 한 연도씩 이동
+     - 현재 연도는 항상 스크롤 위치로 결정 → 스크롤바를 끌어도 어긋나지 않음
+     - 모션 감소 설정이거나 화면이 낮아 한 연도가 다 안 들어가면 고정하지 않고 기존처럼 순차 활성 */
+  function initHistory(section) {
+    var pin = $(".history__pin", section), frame = $(".history__window", section), list = $(".history__list", section);
+    var LOCK = 750;                              // 한 단계 이동 후 다음 입력을 받기까지(ms)
+    var items = [], at = -1, stepPx = 0, pinned = false, size = "";
+    var lockedUntil = 0, lastWheel = 0, lastDelta = 0, lastInput = 0, lastY = window.pageYOffset;
+    var hold = null, idle = null;                // 관성으로 들어오는 동안 머무를 연도
+
+    // 들어온 스크롤의 관성이 남아 있어도 첫(마지막) 연도를 유지하고, 멈추면 그 위치에 맞춤
+    function enter(index) { lock(); hold = index; jump(start() + stepPx * index); waitIdle(); }
+    function waitIdle() {
+      window.clearTimeout(idle);
+      idle = window.setTimeout(settle, 140);
+    }
+    function settle() {
+      window.clearTimeout(idle);
+      if (hold === null) return;
+      var index = hold;
+      hold = null;
+      if (engaged()) jump(start() + stepPx * index);
+    }
+
+    function start() { return Math.round(section.getBoundingClientRect().top + window.pageYOffset); }
+    function end() { return start() + stepPx * (items.length - 1); }
+    function engaged() { var y = window.pageYOffset, s = start(); return pinned && y >= s - 1 && y <= s + stepPx * (items.length - 1) + 1; }
+    function busy() { return document.body.classList.contains("is-menu-open"); }
+    function jump(y) { window.scrollTo({ top: y, behavior: "instant" }); lastY = y; sync(); }
+    function lock() { lockedUntil = Date.now() + LOCK; }
+
+    function show(next) {
+      at = next;
+      items.forEach(function (li, i) {
+        li.classList.toggle("is-on", i <= at);
+        li.classList.toggle("is-passed", i < at);
+      });
+      // 활성 연도가 창의 30% 높이에 오도록 목록을 올림 (처음과 끝에서는 멈춤)
+      var li = items[at], room = frame.clientHeight, max = Math.max(0, list.offsetHeight - room);
+      var anchor = Math.max(0, Math.min(room * 0.3, room - contentHeight(li) - 80));      // 80: 아래쪽 흐림 처리 높이
+      var shift = Math.min(max, Math.max(0, li.offsetTop - anchor));
+      list.style.setProperty("--shift", Math.round(shift));
+      frame.classList.toggle("is-moved", shift > 0);
+      frame.classList.toggle("is-end", shift > 0 && shift >= max);
+    }
+    function contentHeight(li) { return li.offsetHeight - parseFloat(getComputedStyle(li).paddingBottom); }
+
+    function sync() {
+      if (!pinned) return;
+      var y = window.pageYOffset - start();
+      if (y >= -1) list.classList.add("is-play");      // 영역 상단이 화면 상단에 닿은 순간부터 재생
+      var next = Math.max(0, Math.min(items.length - 1, Math.round(y / stepPx)));
+      if (hold !== null) next = hold;
+      if (next !== at) show(next);
+    }
+
+    function refresh() {
+      var keep = engaged() ? at : -1;
+      items = $$(".history__list > li", section);
+      at = -1;
+      section.classList.add("is-pinned");
+      var tallest = Math.max.apply(null, items.map(contentHeight));
+      pinned = !reducedMotion && tallest <= frame.clientHeight;
+      section.classList.toggle("is-pinned", pinned);
+      size = window.innerWidth + "x" + pin.offsetHeight;
+      if (pinned) {
+        stepPx = Math.round(pin.offsetHeight * 0.5);
+        section.style.setProperty("--history-height", pin.offsetHeight + stepPx * (items.length - 1) + "px");
+        if (keep >= 0) jump(start() + stepPx * Math.min(keep, items.length - 1));
+        sync();
+      } else {
+        items.forEach(function (li) { li.classList.add("is-on", "is-passed"); });
+      }
+      refreshAos();
+    }
+
+    // 한 단계 이동. 더 갈 단계가 없으면 false → 브라우저 기본 스크롤로 영역을 빠져나감
+    function move(dir) {
+      var next = at + dir;
+      if (next < 0 || next >= items.length) return false;
+      lock();
+      jump(start() + stepPx * next);
+      return true;
+    }
+
+    window.addEventListener("wheel", function (e) {
+      if (!pinned || e.ctrlKey || busy() || !e.deltaY) return;
+      var now = Date.now(), gap = now - lastWheel, dir = e.deltaY > 0 ? 1 : -1;
+      var delta = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? window.innerHeight : 1);
+      var isTail = gap < 120 && delta < Math.max(4, lastDelta);      // 트랙패드 관성(점점 작아지는 값)은 새 스크롤로 치지 않음
+      lastWheel = lastInput = now;
+      lastDelta = delta;
+      var y = window.pageYOffset, s = start(), f = end();
+      if (engaged()) {
+        if (now < lockedUntil || isTail) { e.preventDefault(); return; }
+        if (move(dir)) e.preventDefault();
+        return;
+      }
+      // 이번 스크롤로 영역에 닿으면 정확히 상단(아래에서 올라올 땐 마지막 연도)에 맞춰 고정
+      if (dir > 0 && y < s && y + delta >= s) { e.preventDefault(); lock(); jump(s); }
+      else if (dir < 0 && y > f && y - delta <= f) { e.preventDefault(); lock(); jump(f); }
+    }, { passive: false });
+
+    window.addEventListener("scroll", function () {
+      if (!pinned) return;
+      var y = window.pageYOffset, s = start(), f = end(), prev = lastY;
+      lastY = y;
+      // 빠르게 스크롤해 지나친 경우에도 첫(마지막) 연도에서 멈춤
+      if (Date.now() - lastInput < 1200) {
+        if (prev < s - 1 && y > s + 1) { enter(0); return; }
+        if (prev > f + 1 && y < f - 1) { enter(items.length - 1); return; }
+      }
+      if (hold !== null) waitIdle();
+      sync();
+    }, { passive: true });
+
+    // 터치: 스와이프 한 번에 한 단계
+    var touchY = null, handled = false;
+    window.addEventListener("touchstart", function (e) {
+      settle();
+      touchY = e.touches.length === 1 ? e.touches[0].clientY : null;
+      handled = false;
+    }, { passive: true });
+    window.addEventListener("touchmove", function (e) {
+      if (!pinned || touchY === null) return;
+      lastInput = Date.now();
+      if (busy() || !engaged() || !e.cancelable) return;
+      var moved = touchY - e.touches[0].clientY, dir = moved > 0 ? 1 : -1;
+      if (!handled && (at + dir < 0 || at + dir >= items.length) && Date.now() >= lockedUntil) return;
+      e.preventDefault();
+      if (!handled && Math.abs(moved) > 30 && Date.now() >= lockedUntil) { handled = true; move(dir); }
+    }, { passive: false });
+
+    // 버튼·링크 클릭(TOP 등)으로 이동할 때는 연혁에서 멈추지 않음
+    window.addEventListener("pointerdown", function () { lastInput = 0; }, { passive: true });
+
+    window.addEventListener("keydown", function (e) {
+      if (!engaged() || busy() || e.ctrlKey || e.metaKey || e.altKey || /^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) && e.key === " ") return;
+      var dir = e.key === "ArrowDown" || e.key === "PageDown" || e.key === " " && !e.shiftKey ? 1 : e.key === "ArrowUp" || e.key === "PageUp" || e.key === " " ? -1 : 0;
+      if (!dir) return;
+      if (Date.now() < lockedUntil || move(dir)) e.preventDefault();
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth + "x" + pin.offsetHeight !== size || !pinned) refresh();
+    });
+
+    refresh();
+    window.addEventListener("load", refresh);
+    // 고정하지 않는 환경: 화면에 들어오면 위에서부터 순차 활성
+    onView(list, function () { if (!pinned) list.classList.add("is-play"); }, 0.4);
+    return { refresh: refresh };
   }
 
   // WE ARE DPROAD: 0.07초마다 글자가 바뀌며 앞에서부터 하나씩 확정 (Figma S1~S13)

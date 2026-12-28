@@ -134,10 +134,12 @@
       <p class="about-word__related"><strong>관련어</strong> <a href="/competitiveness">Digital printing(DTP, DDP)</a> <a href="/transfer-paper">Transfer paper</a> <a href="/competitiveness#production">Fabrics for printing</a> <a href="/competitiveness#production">Coating solution</a></p>
     </section>
 
-    <!-- 연혁: 화면에 들어오면 위에서부터 순차 활성 -->
-    <section class="history" aria-labelledby="historyTitle">
+    <!-- 연혁: 화면 상단에 닿으면 고정 → 스크롤 한 번에 한 연도씩 이동 (sub.js · initHistory) -->
+    <section class="history" data-fullscreen aria-labelledby="historyTitle">
+      <div class="history__pin">
       <div class="history__watermark" aria-hidden="true"><span>DPROAD</span></div>
       <h2 class="history__title" id="historyTitle">BRAND HISTORY</h2>
+      <div class="history__window">
       <ol class="history__list">
           <li style="--i:0"><h3 class="history__year">2025</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">디지털프린팅 용품(잉크, 전사지, 전사용 원단 등) 국내/국외 다수 수출 중</li><li style="--j:1">디지털프린팅 완제품 OEM 제작중</li><li style="--j:2">일본(총 20회 이상), 홍콩, 중국, 베트남, 호주, 러시아 등 다수 국가 전시회 매년 출전</li></ul></li>
           <li style="--i:1"><h3 class="history__year">2020</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">국가 지원 사업(스마트 팩토리, 수출 바우처 등) 진행</li></ul></li>
@@ -150,6 +152,8 @@
           <li style="--i:8"><h3 class="history__year">2012</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">상표등록(직물, 수건 등)</li></ul></li>
           <li style="--i:9"><h3 class="history__year">2011</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">디피로드 설립</li><li style="--j:1">일본 프로모션용품 수출</li></ul></li>
       </ol>
+      </div>
+      </div>
     </section>
 
     <!-- 브랜드 메시지 -->

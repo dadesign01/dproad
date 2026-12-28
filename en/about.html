@@ -137,10 +137,12 @@
       <p class="about-word__related"><strong>Related</strong> <a href="/en/competitiveness">Digital printing(DTP, DDP)</a> <a href="/en/transfer-paper">Transfer paper</a> <a href="/en/competitiveness#production">Fabrics for printing</a> <a href="/en/competitiveness#production">Coating solution</a></p>
     </section>
 
-    <!-- 연혁: 화면에 들어오면 위에서부터 순차 활성 -->
-    <section class="history" aria-labelledby="historyTitle">
+    <!-- 연혁: 화면 상단에 닿으면 고정 → 스크롤 한 번에 한 연도씩 이동 (sub.js · initHistory) -->
+    <section class="history" data-fullscreen aria-labelledby="historyTitle">
+      <div class="history__pin">
       <div class="history__watermark" aria-hidden="true"><span>DPROAD</span></div>
       <h2 class="history__title" id="historyTitle">BRAND HISTORY</h2>
+      <div class="history__window">
       <ol class="history__list">
           <li style="--i:0"><h3 class="history__year">2025</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Supplying digital printing materials (ink, transfer paper, transfer fabrics, etc.) in Korea and abroad</li><li style="--j:1">OEM production of digitally printed finished goods</li><li style="--j:2">Annual exhibitions in Japan (over 20 times), Hong Kong, China, Vietnam, Australia, Russia and more</li></ul></li>
           <li style="--i:1"><h3 class="history__year">2020</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Government support programs (smart factory, export voucher, etc.)</li></ul></li>
@@ -153,6 +155,8 @@
           <li style="--i:8"><h3 class="history__year">2012</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Trademark registered (textiles, towels, etc.)</li></ul></li>
           <li style="--i:9"><h3 class="history__year">2011</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">DPROAD founded</li><li style="--j:1">Promotional goods exported to Japan</li></ul></li>
       </ol>
+      </div>
+      </div>
     </section>
 
     <!-- 브랜드 메시지 -->
