@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전사지 소개 | DPROAD</title>
+  <meta name="description" content="전천후 승화 인쇄를 위한 Hybrid, 고스트를 막는 Sticky, 전사 벨트를 지키는 Protection-paper. 디피로드 전사지를 소개합니다.">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/transfer-paper">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp/transfer-paper">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en/transfer-paper">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/transfer-paper">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (순서 유지: 기본 → 애니메이션 → 반응형 → 서브페이지) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sub.css">
+</head>
+<body class="sub-page" data-page="transfer">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ================= Header (공통) ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/" aria-label="DPROAD 홈">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="메뉴 열기">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="주 메뉴">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/products">전체 제품</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/products?category=towel">타올</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=cooling-towel"><span>쿨링 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=sports-towel"><span>스포츠 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=slogan-towel"><span>양면 슬로건</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/products?category=fashion">패션</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=uniform"><span>유니폼</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=sports-goods"><span>스포츠 용품</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/products?category=lifestyle">라이프스타일</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=mouse-pad"><span>마우스패드</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=coaster"><span>코스터</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=bath-mat"><span>발매트</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/products?category=leisure">여가/트래블</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=blanket"><span>담요</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=picnic-mat"><span>피크닉매트</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/transfer-paper">전사지</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/transfer-paper"><span>전사지 소개</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/inquiry">커뮤니티</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/inquiry"><span>문의 및 견적</span></a></li>
+              <li><a class="gnb__sub-link" href="/notice"><span>공지사항</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/competitiveness"><span>기업 경쟁력</span></a></li>
+              <li><a class="gnb__sub-link" href="/about"><span>기업 소개</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="언어 선택 (현재: 한국어)">KR</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link is-current" href="/transfer-paper" lang="ko" hreflang="ko" aria-current="page">KR</a></li>
+            <li><a class="lang-switch__link" href="/jp/transfer-paper" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link" href="/en/transfer-paper" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="page-head__category">전사지</p>
+      <h1 class="page-head__title">전사지 소개</h1>
+    </div>
+    <div class="page-visual">
+      <img src="assets/images/sub/hero-transfer.webp" width="1920" height="599" alt="인쇄된 전사지 롤">
+    </div>
+
+    <!-- 도입부: 전사지 특장점 -->
+    <section class="transfer-intro">
+      <div class="container">
+        <h2 class="head-title" data-aos="fade-up">프린트의 완성도는<br>종이 한 장에서 시작됩니다.</h2>
+        <ul class="transfer-points" data-aos="fade-up">
+          <li>
+            <svg viewBox="0 0 19 45" aria-hidden="true"><path d="M0 26h19v19H0z"/></svg>
+            <p>전천후 승화 인쇄를 위한 <strong>Hybrid</strong></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 45 45" aria-hidden="true"><path d="M0 26h19v19H0zM26 26h19v19H26z"/></svg>
+            <p>고스트를 막는 <strong>Sticky</strong></p>
+          </li>
+          <li>
+            <svg viewBox="0 0 45 45" aria-hidden="true"><path d="M0 0h19v19H0zM0 26h19v19H0zM26 26h19v19H26z"/></svg>
+            <p>전사 벨트를 지키는 <strong>Protection-paper</strong></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 제품 라인업 -->
+    <section class="paper-list container">
+      <h2 class="block-title">제품 라인업</h2>
+      <article class="paper" data-aos="fade-up">
+        <img class="paper__image" src="assets/images/sub/transfer-hybrid.webp" width="1100" height="786" alt="Hybrid 전사지 롤과 낱장" loading="lazy">
+        <div>
+          <h3 class="paper__name">Hybrid</h3>
+          <ul class="chips"><li>전천후 승화 인쇄</li><li>모든 승화 전사 인쇄 충족</li><li>균등한 장력</li></ul>
+          <p class="paper__desc">이 전사지는 전천후 승화 인쇄용으로 설계되었습니다. <br class="br-pc">사용이 간편하고 모든 승화 전사 인쇄를 충족시키는 뛰어난 성능을 제공합니다. <br class="br-pc">전사지 전체 폭에 걸쳐 장력이 균등하게 분포되어 충돌, 구겨짐 및 접힘을 줄여줍니다.</p>
+          <dl class="paper__spec"><div><dt>GSM</dt><dd>50 · 70 · 75 · 90 · 105 · 140</dd></div><div><dt>SIZE</dt><dd>A4 · A3</dd></div></dl>
+        </div>
+      </article>
+      <article class="paper" data-aos="fade-up">
+        <img class="paper__image" src="assets/images/sub/transfer-sticky.webp" width="1100" height="786" alt="원단에서 떼어내는 Sticky 전사지" loading="lazy">
+        <div>
+          <h3 class="paper__name">Sticky</h3>
+          <ul class="chips"><li>고스트 방지</li><li>생산 오류 감소</li><li>플로팅 해결</li></ul>
+          <p class="paper__desc">이 전사지는 고스트 현상을 방지하기 위한 최고의 전사지입니다. <br class="br-pc">접착력이 있는 버전으로, 전사 과정에서 출력물에 잘 접착되어 섬유 수축이나 이동으로 인한 고스트 현상이나 디테일 손실을 없애줍니다. <br class="br-pc">이를 통해 생산 오류를 줄이고 최종 제품의 품질을 높일 수 있습니다. <br class="br-pc">평판 프레스를 사용하는 제조업체는 열 프레스를 열 때 발생하는 ‘플로팅’ 같은 문제를 해결할 수 있습니다.</p>
+          <dl class="paper__spec"><div><dt>GSM</dt><dd>75 · 90 · 105</dd></div></dl>
+        </div>
+      </article>
+      <article class="paper" data-aos="fade-up">
+        <img class="paper__image" src="assets/images/sub/transfer-protection.webp" width="1100" height="786" alt="Protection-paper 가 장착된 전사 설비" loading="lazy">
+        <div>
+          <h3 class="paper__name">Protection-paper</h3>
+          <p class="paper__desc">이는 전사 벨트를 잉크 솔루션으로부터 보호하는 최고의 종이입니다. <br class="br-pc">DPROAD 고강도 티슈는 고객의 생산 요구에 맞추어 설계되어, 사용자에게 편의와 높은 품질을 제공해 줍니다.</p>
+          <dl class="paper__spec"><div><dt>GSM</dt><dd>30</dd></div></dl>
+        </div>
+      </article>
+    </section>
+
+    <!-- 특장점 아이콘 -->
+    <section class="feature-grid" aria-label="전사지 특장점">
+      <ul>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M27 0h20v20H27zM53 0h20v20H53zM0 27h20v20H0zM80 27h20v20H80zM0 53h20v20H0zM80 53h20v20H80zM27 80h20v20H27zM53 80h20v20H53z"/></svg>균등한 장력</li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 27h20v20H0zM27 27h20v20H27zM53 27h20v20H53zM80 27h20v20H80zM0 54h20v20H0zM27 54h20v20H27zM53 54h20v20H53zM80 54h20v20H80z"/></svg>고스트 방지</li>
+        <li><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M0 0h20v20H0zM27 0h20v20H27zM53 0h20v20H53zM80 0h20v20H80zM0 27h20v20H0zM80 27h20v20H80zM0 53h20v20H0zM80 53h20v20H80zM0 80h20v20H0zM27 80h20v20H27zM53 80h20v20H53zM80 80h20v20H80z"/></svg>설비 보호</li>
+      </ul>
+    </section>
+
+    <!-- 규격 -->
+    <section class="sizes container" data-aos="fade-up">
+      <h2 class="block-title">규격</h2>
+      <div class="sizes__table">
+        <ul>
+          <li>17”(420mm) <span>100m / 120m roll</span></li>
+          <li>24”(610mm) <span>100m / 120m roll</span></li>
+          <li>36”(914mm) <span>100m / 120m roll</span></li>
+          <li>44”(1,118mm) <span>100m / 120m roll</span></li>
+          <li>50”(1,280mm) <span>100m / 120m roll</span></li>
+        </ul>
+        <ul>
+          <li>52”(1,320mm) <span>100m / 120m roll</span></li>
+          <li>54”(1,370mm) <span>100m / 120m roll</span></li>
+          <li>63”(1,600mm) <span>100m / 120m roll</span></li>
+          <li>63”(1,610mm) <span>100m / 120m roll</span></li>
+          <li>64”(1,620mm) <span>100m / 120m roll</span></li>
+        </ul>
+      </div>
+      <div class="btn-center"><a class="btn-fill" href="/inquiry?type=전사지">문의하기</a></div>
+    </section>
+  </main>
+
+  <!-- ================= Footer (공통) ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <!-- 알파벳 슬롯 + 형광펜 애니메이션 (animation.js · initSloganSlot) -->
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : 정현숙 HYUN SUK JUNG<br>
+          ADDRESS : 대구광역시 북구 3공단로 173. 2층 디피로드<br>
+          TEL : <a href="tel:053-294-2775">053-294-2775</a><br>
+          FAX : 053-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animation.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/seed.js" defer></script>
+  <script src="js/seed-i18n.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/sub.js" defer></script>
+</body>
+</html>

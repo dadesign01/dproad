@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>견적 및 문의 | DPROAD</title>
+  <meta name="description" content="제작을 원하시는 품목이나 궁금한 제품을 알려주세요. 디피로드 견적 및 문의 접수 페이지입니다.">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/inquiry">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp/inquiry">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en/inquiry">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/inquiry">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (순서 유지: 기본 → 애니메이션 → 반응형 → 서브페이지) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sub.css">
+</head>
+<body class="sub-page" data-page="inquiry">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ================= Header (공통) ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/" aria-label="DPROAD 홈">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="메뉴 열기">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="주 메뉴">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/products">전체 제품</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/products?category=towel">타올</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=cooling-towel"><span>쿨링 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=sports-towel"><span>스포츠 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=slogan-towel"><span>양면 슬로건</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/products?category=fashion">패션</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=uniform"><span>유니폼</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=sports-goods"><span>스포츠 용품</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/products?category=lifestyle">라이프스타일</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=mouse-pad"><span>마우스패드</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=coaster"><span>코스터</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=bath-mat"><span>발매트</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/products?category=leisure">여가/트래블</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=blanket"><span>담요</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=picnic-mat"><span>피크닉매트</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/transfer-paper">전사지</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/transfer-paper"><span>전사지 소개</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/inquiry">커뮤니티</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/inquiry"><span>문의 및 견적</span></a></li>
+              <li><a class="gnb__sub-link" href="/notice"><span>공지사항</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/competitiveness"><span>기업 경쟁력</span></a></li>
+              <li><a class="gnb__sub-link" href="/about"><span>기업 소개</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="언어 선택 (현재: 한국어)">KR</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link is-current" href="/inquiry" lang="ko" hreflang="ko" aria-current="page">KR</a></li>
+            <li><a class="lang-switch__link" href="/jp/inquiry" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link" href="/en/inquiry" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="page-head__category">커뮤니티</p>
+      <h1 class="page-head__title">견적 및 문의</h1>
+    </div>
+    <div class="page-visual" style="--visual-dim: rgba(0, 0, 0, 0.05)">
+      <img src="assets/images/sub/hero-inquiry.webp" width="1920" height="599" alt="DPROAD 로고가 인쇄되는 흰색 티셔츠">
+    </div>
+
+    <section class="inquiry container">
+      <h2 class="head-title" data-aos="fade-up">제작을 원하시는 품목이나<br>궁금한 제품을 알려주세요.</h2>
+
+      <!-- 접수: 로컬에서는 이 브라우저에 저장, 실서버에서는 DB 저장 + 담당자 메일 발송 (store.js · submitInquiry) -->
+      <form class="inquiry-form" data-inquiry-form novalidate>
+        <div class="field">
+          <span class="field__label" id="typeLabel">문의 유형 <em aria-hidden="true">*</em></span>
+          <div class="field__control">
+            <div class="select" data-select>
+              <button class="select__button is-empty" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="typeList" aria-labelledby="typeLabel typeValue"><span id="typeValue">문의 유형을 선택해주세요</span></button>
+              <ul class="select__list" id="typeList" role="listbox" aria-labelledby="typeLabel" hidden>
+                <li id="type1" role="option" data-value="견적 문의">견적 문의</li>
+                <li id="type2" role="option" data-value="전사지">전사지</li>
+                <li id="type3" role="option" data-value="잉크">잉크</li>
+                <li id="type4" role="option" data-value="코팅제">코팅제</li>
+                <li id="type5" role="option" data-value="기타">기타</li>
+              </ul>
+              <input type="hidden" name="type">
+            </div>
+          </div>
+        </div>
+        <div class="field" data-quote-only hidden>
+          <label class="field__label" for="fProduct">희망 제작 제품 <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fProduct" name="product" maxlength="200" placeholder="희망 제작 제품을 입력해주세요"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fName">성함 <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fName" name="name" maxlength="50" autocomplete="name" placeholder="성함을 입력해주세요"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fPhone">연락처 <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="연락처를 입력해주세요"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fEmail">이메일 <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fEmail" name="email" type="email" maxlength="200" autocomplete="email" placeholder="이메일을 입력해주세요"></div>
+        </div>
+        <div class="field" data-quote-only hidden>
+          <label class="field__label" for="fQuantity">제작수량 <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fQuantity" name="quantity" maxlength="100" placeholder="제작수량을 입력해주세요"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fMessage">문의내용 <em aria-hidden="true">*</em></label>
+          <div class="field__control"><textarea class="input" id="fMessage" name="message" maxlength="5000" placeholder="문의하실 내용을 입력해주세요"></textarea></div>
+        </div>
+        <div class="field">
+          <span class="field__label">첨부파일</span>
+          <div class="field__control file">
+            <input class="sr-only" id="fFile" name="file" type="file" accept=".ai,.psd,.pdf,.png,.jpg,.jpeg,.webp,.eps,.tif,.tiff,.zip">
+            <label class="file__button" for="fFile">파일 선택</label>
+            <span class="file__name">선택된 파일 없음</span>
+            <button class="file__clear" type="button" hidden>삭제</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field__label">개인정보처리방침 <em aria-hidden="true">*</em></span>
+          <div class="field__control agree">
+            <label><input type="checkbox" name="agree"> 개인정보 수집 및 이용에 동의합니다.</label>
+            <button type="button" data-privacy-open>전문보기</button>
+          </div>
+        </div>
+        <div class="website-field" aria-hidden="true"><label>이 칸은 비워두세요 <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="inquiry-form__submit">
+          <p class="form-message" role="alert"></p>
+          <button class="btn-fill" type="submit">문의하기</button>
+        </div>
+      </form>
+
+      <div class="inquiry-done" data-inquiry-done tabindex="-1" hidden>
+        <h2>문의가 접수되었습니다.</h2>
+        <p>남겨주신 내용을 확인한 뒤<br>입력하신 이메일로 답변드리겠습니다.</p>
+        <a class="btn-outline" href="/">홈으로</a>
+      </div>
+    </section>
+
+    <!-- 개인정보 전문 (임시 문구 — 공개 전 디피로드 확인 필요) -->
+    <dialog class="modal" data-privacy aria-labelledby="privacyTitle">
+      <h2 id="privacyTitle">개인정보 수집 및 이용 동의</h2>
+      <h3>수집 항목</h3>
+      <p>성함, 연락처, 이메일, 문의내용, 첨부파일</p>
+      <h3>수집 및 이용 목적</h3>
+      <p>견적 및 제품 문의에 대한 확인, 상담, 답변</p>
+      <h3>보유 및 이용 기간</h3>
+      <p>문의 처리 완료 후 1년간 보관 후 파기합니다. 관계 법령에 보관 의무가 있는 경우 해당 기간 동안 보관합니다.</p>
+      <h3>동의 거부 권리</h3>
+      <p>동의를 거부할 수 있으며, 거부 시 온라인 문의 접수가 제한됩니다.</p>
+      <button class="btn-outline" type="button" data-privacy-close>닫기</button>
+    </dialog>
+  </main>
+
+  <!-- ================= Footer (공통) ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <!-- 알파벳 슬롯 + 형광펜 애니메이션 (animation.js · initSloganSlot) -->
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : 정현숙 HYUN SUK JUNG<br>
+          ADDRESS : 대구광역시 북구 3공단로 173. 2층 디피로드<br>
+          TEL : <a href="tel:053-294-2775">053-294-2775</a><br>
+          FAX : 053-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animation.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/seed.js" defer></script>
+  <script src="js/seed-i18n.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/sub.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | DPROAD</title>
+  <meta name="description" content="Meet DPROAD, a digital printing company whose hands-on transfer expertise covers both printing and sewing.">
+  <link rel="canonical" href="https://dproad.com/en/about">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/about">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp/about">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en/about">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/about">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+
+  <!-- AOS (스크롤 등장 애니메이션) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (한국어·일본어 페이지와 공용) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animation.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body class="sub-page" data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/en" aria-label="DPROAD Home">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="Main menu">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/products">All Products</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/en/products?category=towel">Towels</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=cooling-towel"><span>Cooling Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=sports-towel"><span>Sports Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/en/products?category=fashion">Fashion</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=uniform"><span>Uniform</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=sports-goods"><span>Sports Goods</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/en/products?category=lifestyle">Lifestyle</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=mouse-pad"><span>Mouse Pad</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=coaster"><span>Coaster</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=bath-mat"><span>Bath Mat</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/en/products?category=leisure">Leisure/Travel</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=blanket"><span>Blanket</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=picnic-mat"><span>Picnic Mat</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/en/transfer-paper">Transfer Paper</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/transfer-paper"><span>About Transfer Paper</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/inquiry">Community</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/inquiry"><span>Inquiry &amp; Quote</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/notice"><span>Notice</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/competitiveness"><span>Our Strengths</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/about"><span>About Us</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Select language (current: English)">EN</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link" href="/about" lang="ko" hreflang="ko">KR</a></li>
+            <li><a class="lang-switch__link" href="/jp/about" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link is-current" href="/en/about" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="page-head__category">DPROAD</p>
+      <h1 class="page-head__title">About Us</h1>
+    </div>
+    <div class="page-visual">
+      <img src="../assets/images/sub/hero-about.webp" width="1920" height="599" alt="DPROAD advertisement on a subway station wall">
+    </div>
+
+    <!-- 사전형 기업 소개 -->
+    <section class="about-word container" data-aos="fade-up">
+      <h2 class="about-word__name">DPROAD <span>[diː piː roʊd]</span></h2>
+      <p class="about-word__meaning">A digital printing company whose hands-on transfer expertise covers both printing and sewing</p>
+      <ol>
+        <li>Growing with our customers on a foundation of trust</li>
+        <li>Customer satisfaction first, through constant development and a focus on quality</li>
+        <li>An eco-friendly, comfortable, beautiful and trendy global company</li>
+      </ol>
+      <p class="about-word__related"><strong>Related</strong> <a href="/en/competitiveness">Digital printing(DTP, DDP)</a> <a href="/en/transfer-paper">Transfer paper</a> <a href="/en/competitiveness#production">Fabrics for printing</a> <a href="/en/competitiveness#production">Coating solution</a></p>
+    </section>
+
+    <!-- 연혁: 화면에 들어오면 위에서부터 순차 활성 -->
+    <section class="history" aria-labelledby="historyTitle">
+      <div class="history__watermark" aria-hidden="true"><span>DPROAD</span></div>
+      <h2 class="history__title" id="historyTitle">BRAND HISTORY</h2>
+      <ol class="history__list">
+          <li style="--i:0"><h3 class="history__year">2025</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Supplying digital printing materials (ink, transfer paper, transfer fabrics, etc.) in Korea and abroad</li><li style="--j:1">OEM production of digitally printed finished goods</li><li style="--j:2">Annual exhibitions in Japan (over 20 times), Hong Kong, China, Vietnam, Australia, Russia and more</li></ul></li>
+          <li style="--i:1"><h3 class="history__year">2020</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Government support programs (smart factory, export voucher, etc.)</li></ul></li>
+          <li style="--i:2"><h3 class="history__year">2019</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Government support programs (export voucher, etc.)</li></ul></li>
+          <li style="--i:3"><h3 class="history__year">2018</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Government support programs (export voucher, etc.)</li></ul></li>
+          <li style="--i:4"><h3 class="history__year">2017</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">INNOBIZ-certified SME for technology innovation</li><li style="--j:1">Process improvement technology development project</li></ul></li>
+          <li style="--i:5"><h3 class="history__year">2015</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Recognized for excellence in origin management</li></ul></li>
+          <li style="--i:6"><h3 class="history__year">2014</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Exports of transfer fabrics, prints and transfer paper to Japan, Europe and Southeast Asia</li><li style="--j:1">Patent (heat-transfer coating composition and sublimation transfer on cotton using it)</li><li style="--j:2">Designated a Promising Export SME</li><li style="--j:3">Certified Venture Company</li><li style="--j:4">ISO 9001 certified</li><li style="--j:5">Dedicated R&amp;D department founded</li><li style="--j:6">Southeast Asia trade mission (Vietnam, Singapore, Indonesia)</li></ul></li>
+          <li style="--i:7"><h3 class="history__year">2013</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Patent registered (method of manufacturing towel fabric for digital photo printers)</li><li style="--j:1">DPROAD Co., Ltd. incorporated</li><li style="--j:2">Patent (fast-drying sublimation heat-transfer paper, 10-1354838)</li></ul></li>
+          <li style="--i:8"><h3 class="history__year">2012</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">Trademark registered (textiles, towels, etc.)</li></ul></li>
+          <li style="--i:9"><h3 class="history__year">2011</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">DPROAD founded</li><li style="--j:1">Promotional goods exported to Japan</li></ul></li>
+      </ol>
+    </section>
+
+    <!-- 브랜드 메시지 -->
+    <section class="container">
+      <ul class="brand-works">
+        <li data-aos="fade-up"><div><img src="../assets/images/core-technology.webp" width="1000" height="750" alt="Digitally printed scarf" loading="lazy"></div><p>Designing the right process, <br>from digital print to finished product</p></li>
+        <li data-aos="fade-up"><div><img src="../assets/images/core-solutions.webp" width="1000" height="750" alt="Mouse pad printed with pixel art" loading="lazy"></div><p>Understanding each material <br>to print what every product needs</p></li>
+        <li data-aos="fade-up"><div><img src="../assets/images/core-oem.webp" width="1000" height="914" alt="Sports uniform" loading="lazy"></div><p>Turning print precision <br>into finished quality</p></li>
+      </ul>
+    </section>
+    <h2 class="we-are">WE ARE <em>DPROAD</em></h2>
+
+    <!-- 마무리 문장: 글자가 왼쪽부터 순서대로 채워짐 -->
+    <section class="closing container">
+      <p><span style="--t:1.26s;--d:0s">Built on R&amp;D technology and production strength,</span><br><span style="--t:1.6s;--d:1.31s">we now print a broader, stronger tomorrow for goods worldwide.</span></p>
+      <p><span style="--t:1.38s;--d:2.96s">What began with transfer paper and ink</span><br><span style="--t:1.6s;--d:4.39s">lives on today in the goods of more and more people's everyday lives.</span></p>
+      <i class="closing__mark" aria-hidden="true"></i>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="../assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="../assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : HYUN SUK JUNG<br>
+          ADDRESS : 2F, 173 3gongdan-ro, Buk-gu, Daegu, Republic of Korea<br>
+          TEL : <a href="tel:+82-53-294-2775">+82-53-294-2775</a><br>
+          FAX : +82-53-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/seed-i18n.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/sub.js" defer></script>
+</body>
+</html>

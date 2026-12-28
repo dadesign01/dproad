@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>제품 라인업 | DPROAD</title>
+  <meta name="description" content="타올, 패션, 라이프스타일, 여가/트래블까지. 디피로드의 디지털 프린팅 제품을 만나보세요.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (순서 유지: 기본 → 애니메이션 → 반응형 → 서브페이지) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/sub.css">
+</head>
+<body class="sub-page" data-page="products">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- ================= Header (공통) ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/" aria-label="DPROAD 홈">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="메뉴 열기">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="주 메뉴">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/products">전체 제품</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/products?category=towel">타올</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=cooling-towel"><span>쿨링 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=sports-towel"><span>스포츠 타올</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=slogan-towel"><span>양면 슬로건</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/products?category=fashion">패션</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=uniform"><span>유니폼</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=sports-goods"><span>스포츠 용품</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/products?category=lifestyle">라이프스타일</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=mouse-pad"><span>마우스패드</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=coaster"><span>코스터</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=bath-mat"><span>발매트</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/products?category=leisure">여가/트래블</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/product?id=blanket"><span>담요</span></a></li>
+              <li><a class="gnb__sub-link" href="/product?id=picnic-mat"><span>피크닉매트</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/transfer-paper">전사지</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/transfer-paper"><span>전사지 소개</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/inquiry">커뮤니티</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/inquiry"><span>문의 및 견적</span></a></li>
+              <li><a class="gnb__sub-link" href="/notice"><span>공지사항</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/competitiveness"><span>기업 경쟁력</span></a></li>
+              <li><a class="gnb__sub-link" href="/about"><span>기업 소개</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="언어 선택 (현재: 한국어)">KR</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link is-current" href="/products" lang="ko" hreflang="ko" aria-current="page">KR</a></li>
+            <li><a class="lang-switch__link" href="/jp/products" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link" href="/en/products" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 카테고리명·문구·제품 목록은 관리자 페이지에 등록된 데이터로 채워집니다. (sub.js · pageProducts) -->
+    <div class="page-head page-head--product">
+      <h1 class="page-head__title" data-category-name>전체 제품</h1>
+      <p class="page-head__desc" data-category-intro></p>
+    </div>
+    <section class="lineup" aria-label="제품 목록">
+      <div class="container">
+        <div data-product-list></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer (공통) ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <!-- 알파벳 슬롯 + 형광펜 애니메이션 (animation.js · initSloganSlot) -->
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : 정현숙 HYUN SUK JUNG<br>
+          ADDRESS : 대구광역시 북구 3공단로 173. 2층 디피로드<br>
+          TEL : <a href="tel:053-294-2775">053-294-2775</a><br>
+          FAX : 053-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animation.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/seed.js" defer></script>
+  <script src="js/seed-i18n.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/sub.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 영문 메인페이지 — 실제 주소: https://dproad.com/en (vercel.json 에서 /en → /en.html 연결) -->
+  <title>DPROAD | Focused on Technology, Trusted for Quality</title>
+  <meta name="description" content="A new standard of manufacturing, built on a deep understanding of materials — DPROAD. Digital printing expertise, diverse printing materials and solutions, and custom OEM production.">
+  <link rel="canonical" href="https://dproad.com/en">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp.php">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+
+  <!-- AOS (스크롤 등장 애니메이션) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (한국어·일본어 페이지와 공용) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="is-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/en" aria-label="DPROAD Home">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="Main menu">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/products">All Products</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/en/products?category=towel">Towels</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=cooling-towel"><span>Cooling Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=sports-towel"><span>Sports Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/en/products?category=fashion">Fashion</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=uniform"><span>Uniform</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=sports-goods"><span>Sports Goods</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/en/products?category=lifestyle">Lifestyle</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=mouse-pad"><span>Mouse Pad</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=coaster"><span>Coaster</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=bath-mat"><span>Bath Mat</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/en/products?category=leisure">Leisure/Travel</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=blanket"><span>Blanket</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=picnic-mat"><span>Picnic Mat</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/en/transfer-paper">Transfer Paper</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/transfer-paper"><span>About Transfer Paper</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/inquiry">Community</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/inquiry"><span>Inquiry &amp; Quote</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/notice"><span>Notice</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/competitiveness"><span>Our Strengths</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/about"><span>About Us</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Select language (current: English)">EN</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link" href="/" lang="ko" hreflang="ko">KR</a></li>
+            <li><a class="lang-switch__link" href="/jp.php" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link is-current" href="/en" lang="en" hreflang="en" aria-current="page">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-roledescription="carousel" aria-label="Main banner" data-hero-slider>
+      <div class="hero__track">
+        <!-- Banner 1 -->
+        <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+          <div class="hero__inner">
+            <div class="hero__text">
+              <h1 class="hero__title">Focused on technology,<br>trusted for quality.</h1>
+              <p class="hero__desc">A new standard of manufacturing, built on a deep understanding of materials — DPROAD.</p>
+              <a class="btn-line hero__btn" href="/en/products">All Products&nbsp;&nbsp;→</a>
+            </div>
+            <figure class="hero__visual">
+              <img src="assets/images/core-technology.webp" width="670" height="502" alt="DPROAD digitally printed scarf">
+            </figure>
+          </div>
+        </div>
+
+        <!-- Banner 2 -->
+        <div class="hero__slide hero__slide--transfer" role="group" aria-roledescription="slide" aria-label="2 / 2">
+          <div class="hero__inner">
+            <div class="hero__text">
+              <h2 class="hero__title">The material difference<br>for vivid results</h2>
+              <p class="hero__desc">DPROAD transfer paper solutions, tailored to diverse applications and working conditions.</p>
+              <a class="btn-line hero__btn" href="/en/transfer-paper">Transfer Paper&nbsp;&nbsp;→</a>
+            </div>
+            <figure class="hero__visual">
+              <img src="assets/images/sub/hero-transfer.webp" width="1672" height="941" alt="Digital printer printing on transfer paper">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MADE BY DPROAD (Product grid) ================= -->
+    <section class="products" aria-labelledby="productsTitle" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+      <div class="container">
+        <h2 class="section-title products__title" id="productsTitle">MADE BY <span class="text-accent">DPROAD</span></h2>
+        <p class="products__desc">The difference our technology makes in every product</p>
+
+        <ul class="product-grid">
+          <li class="product-card product-card--slogan-towel">
+            <a class="product-card__link" href="/en/product?id=slogan-towel">
+              <span class="product-card__media"><img src="assets/images/product-slogan-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">Double-Sided<br>Slogan Towel</span>
+            </a>
+          </li>
+          <li class="product-card product-card--photo-towel">
+            <a class="product-card__link" href="/en/products?category=towel">
+              <span class="product-card__media"><img src="assets/images/product-photo-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">Photo Towel</span>
+            </a>
+          </li>
+          <li class="product-card product-card--bath-mat-rug">
+            <a class="product-card__link" href="/en/product?id=bath-mat">
+              <span class="product-card__media"><img src="assets/images/product-bath-mat-rug.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">Bath Mat &amp; Rug</span>
+            </a>
+          </li>
+          <li class="product-card product-card--folding-mat">
+            <a class="product-card__link" href="/en/product?id=picnic-mat">
+              <span class="product-card__media"><img src="assets/images/product-folding-mat.webp" width="900" height="600" alt="" loading="lazy"></span>
+              <span class="product-card__label">Folding<br>Picnic Mat</span>
+            </a>
+          </li>
+          <li class="product-card product-card--blanket">
+            <a class="product-card__link" href="/en/product?id=blanket">
+              <span class="product-card__media"><img src="assets/images/product-blanket.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">Blanket</span>
+            </a>
+          </li>
+          <li class="product-card product-card--tea-coaster">
+            <a class="product-card__link" href="/en/product?id=coaster">
+              <span class="product-card__media"><img src="assets/images/product-tea-coaster.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">Tea Coaster</span>
+            </a>
+          </li>
+          <li class="product-card product-card--beach-towel">
+            <a class="product-card__link" href="/en/products?category=towel">
+              <span class="product-card__media"><img src="assets/images/product-beach-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">Beach Towel</span>
+            </a>
+          </li>
+          <li class="product-card product-card--printing-fabric">
+            <a class="product-card__link" href="/en/inquiry">
+              <span class="product-card__media"><img src="assets/images/product-printing-fabric.webp" width="900" height="600" alt="" loading="lazy"></span>
+              <span class="product-card__label">Printing Fabric</span>
+            </a>
+          </li>
+          <li class="product-card product-card--coating-solution">
+            <a class="product-card__link" href="/en/inquiry">
+              <span class="product-card__media"><img src="assets/images/product-coating-solution.webp" width="900" height="676" alt="" loading="lazy"></span>
+              <span class="product-card__label">Fabric Coating<br>Solution</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CORE ================= -->
+    <section class="core" aria-labelledby="coreTitle" data-core-slider data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+      <h2 class="section-title core__title" id="coreTitle">CORE</h2>
+
+      <div class="core__frame">
+        <div class="core__body">
+          <div class="core__content">
+            <article class="core-text is-active" data-core-index="0">
+              <p class="core-text__tag">TECHNOLOGY</p>
+              <h3 class="core-text__title">Digital Printing Expertise</h3>
+              <p class="core-text__desc">Through continuous R&amp;D and a deep understanding of each material, <br>we pursue precise, refined print quality.</p>
+            </article>
+            <article class="core-text core-text--sub" data-core-index="1" aria-hidden="true">
+              <p class="core-text__tag">SOLUTIONS</p>
+              <h3 class="core-text__title">Diverse Printing Materials &amp; Solutions</h3>
+              <p class="core-text__desc">From transfer paper and inks to coating solutions and printing fabrics, <br>our materials are ready for a wide range of production needs.</p>
+            </article>
+            <article class="core-text core-text--sub" data-core-index="2" aria-hidden="true">
+              <p class="core-text__tag">OEM</p>
+              <h3 class="core-text__title">Custom Goods &amp; Finished Products</h3>
+              <p class="core-text__desc">From sports and character goods to towels, blankets and other fabric products, <br>we deliver OEM production tailored to your purpose.</p>
+            </article>
+          </div>
+
+          <div class="core__visual">
+            <figure class="core-slide core-slide--oem" data-core-slide="2">
+              <img src="assets/images/core-oem.webp" width="1000" height="914" alt="DPROAD OEM products" loading="lazy">
+            </figure>
+            <figure class="core-slide core-slide--solutions" data-core-slide="1">
+              <img src="assets/images/core-solutions.webp" width="1000" height="750" alt="Print made with DPROAD printing solutions" loading="lazy">
+            </figure>
+            <figure class="core-slide core-slide--technology" data-core-slide="0">
+              <img src="assets/images/core-technology.webp" width="1000" height="750" alt="DPROAD digitally printed scarf" loading="lazy">
+            </figure>
+          </div>
+        </div>
+
+        <div class="core-tabs">
+          <div class="core-tabs__inner">
+            <ul class="core-tabs__list">
+              <li class="core-tabs__item">TECHNOLOGY</li>
+              <li class="core-tabs__item">SOLUTIONS</li>
+              <li class="core-tabs__item">OEM</li>
+            </ul>
+            <div class="core-tabs__progress" aria-hidden="true">
+              <ul class="core-tabs__list core-tabs__list--active">
+                <li class="core-tabs__item">TECHNOLOGY</li>
+                <li class="core-tabs__item">SOLUTIONS</li>
+                <li class="core-tabs__item">OEM</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOTICE ================= -->
+    <section class="notice" aria-labelledby="noticeTitle" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+      <div class="container">
+        <h2 class="section-title notice__title" id="noticeTitle">NOTICE</h2>
+        <ul class="notice-list" data-home-notices>
+          <li class="notice-card">
+            <a class="notice-card__link" href="/en/notice-view?id=website-renewal">
+              <h3 class="notice-card__title">DPROAD Website Renewal</h3>
+              <p class="notice-card__excerpt">Hello, this is DPROAD. The official DPROAD website has been renewed with a fresh new look. This renewal ...</p>
+              <time class="notice-card__date" datetime="2026-12-21">26.12.21</time>
+            </a>
+          </li>
+          <li class="notice-card">
+            <a class="notice-card__link" href="/en/notice-view?id=texfuture-tokyo">
+              <h3 class="notice-card__title">TEXFUTURE TOKYO BY PERFORMANC...</h3>
+              <p class="notice-card__excerpt">Hello, this is DPROAD. Held in Tokyo from October 21 to October 22, 2026, TEXTFUT...</p>
+              <time class="notice-card__date" datetime="2026-10-01">26.10.01</time>
+            </a>
+          </li>
+          <li class="notice-card">
+            <a class="notice-card__link" href="/en/notice-view?id=print-quality-process">
+              <h3 class="notice-card__title">DPROAD Print Quality Control Process</h3>
+              <p class="notice-card__excerpt">Hello, this is DPROAD. To deliver prints of consistent quality and a high level of finish to our customers, DPROAD ...</p>
+              <time class="notice-card__date" datetime="2026-09-15">26.09.15</time>
+            </a>
+          </li>
+        </ul>
+
+        <!-- ================= CTA ================= -->
+        <div class="cta" data-aos="cta-zoom" data-aos-anchor-placement="top-bottom">
+          <h2 class="cta__title">Great results<br>start with great technology.</h2>
+          <p class="cta__desc">Backed by printing technology and production experience, we meet our customers' diverse production needs.</p>
+          <a class="btn-line cta__btn" href="/en/inquiry">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : HYUN SUK JUNG<br>
+          ADDRESS : 2F, 173 3gongdan-ro, Buk-gu, Daegu, Republic of Korea<br>
+          TEL : <a href="tel:+82-53-294-2775">+82-53-294-2775</a><br>
+          FAX : +82-53-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animation.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/seed.js" defer></script>
+  <script src="js/seed-i18n.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/sub.js" defer></script>
+</body>
+</html>

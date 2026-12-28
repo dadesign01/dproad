@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inquiry & Quote | DPROAD</title>
+  <meta name="description" content="Tell us what you would like to make or which products interest you. Send an inquiry or quote request to DPROAD.">
+  <link rel="canonical" href="https://dproad.com/en/inquiry">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/inquiry">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp/inquiry">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en/inquiry">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/inquiry">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+
+  <!-- AOS (스크롤 등장 애니메이션) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (한국어·일본어 페이지와 공용) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animation.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body class="sub-page" data-page="inquiry">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/en" aria-label="DPROAD Home">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="Main menu">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/products">All Products</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/en/products?category=towel">Towels</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=cooling-towel"><span>Cooling Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=sports-towel"><span>Sports Towel</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=slogan-towel"><span>Double-Sided Slogan Towel</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/en/products?category=fashion">Fashion</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=uniform"><span>Uniform</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=sports-goods"><span>Sports Goods</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/en/products?category=lifestyle">Lifestyle</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=mouse-pad"><span>Mouse Pad</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=coaster"><span>Coaster</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=bath-mat"><span>Bath Mat</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/en/products?category=leisure">Leisure/Travel</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/product?id=blanket"><span>Blanket</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/product?id=picnic-mat"><span>Picnic Mat</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/en/transfer-paper">Transfer Paper</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/transfer-paper"><span>About Transfer Paper</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/inquiry">Community</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/inquiry"><span>Inquiry &amp; Quote</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/notice"><span>Notice</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/en/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/en/competitiveness"><span>Our Strengths</span></a></li>
+              <li><a class="gnb__sub-link" href="/en/about"><span>About Us</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="Select language (current: English)">EN</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link" href="/inquiry" lang="ko" hreflang="ko">KR</a></li>
+            <li><a class="lang-switch__link" href="/jp/inquiry" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link is-current" href="/en/inquiry" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="page-head__category">Community</p>
+      <h1 class="page-head__title">Inquiry &amp; Quote</h1>
+    </div>
+    <div class="page-visual" style="--visual-dim: rgba(0, 0, 0, 0.05)">
+      <img src="../assets/images/sub/hero-inquiry.webp" width="1920" height="599" alt="White T-shirt being printed with the DPROAD logo">
+    </div>
+
+    <section class="inquiry container">
+      <h2 class="head-title" data-aos="fade-up">Tell us what you'd like to make<br>or which products interest you.</h2>
+
+      <!-- 접수: 로컬에서는 이 브라우저에 저장, 실서버에서는 DB 저장 + 담당자 메일 발송 (store.js · submitInquiry) -->
+      <form class="inquiry-form" data-inquiry-form novalidate>
+        <div class="field">
+          <span class="field__label" id="typeLabel">Inquiry type <em aria-hidden="true">*</em></span>
+          <div class="field__control">
+            <div class="select" data-select>
+              <button class="select__button is-empty" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="typeList" aria-labelledby="typeLabel typeValue"><span id="typeValue">Select an inquiry type</span></button>
+              <ul class="select__list" id="typeList" role="listbox" aria-labelledby="typeLabel" hidden>
+                <li id="type1" role="option" data-value="견적 문의">Quote request</li>
+                <li id="type2" role="option" data-value="전사지">Transfer paper</li>
+                <li id="type3" role="option" data-value="잉크">Ink</li>
+                <li id="type4" role="option" data-value="코팅제">Coating agent</li>
+                <li id="type5" role="option" data-value="기타">Other</li>
+              </ul>
+              <input type="hidden" name="type">
+            </div>
+          </div>
+        </div>
+        <div class="field" data-quote-only hidden>
+          <label class="field__label" for="fProduct">Product to make <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fProduct" name="product" maxlength="200" placeholder="Enter the product you would like to make"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fName">Name <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fName" name="name" maxlength="50" autocomplete="name" placeholder="Enter your name"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fPhone">Phone <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fPhone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="Enter your phone number"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fEmail">Email <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fEmail" name="email" type="email" maxlength="200" autocomplete="email" placeholder="Enter your email address"></div>
+        </div>
+        <div class="field" data-quote-only hidden>
+          <label class="field__label" for="fQuantity">Quantity <em aria-hidden="true">*</em></label>
+          <div class="field__control"><input class="input" id="fQuantity" name="quantity" maxlength="100" placeholder="Enter the quantity"></div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="fMessage">Message <em aria-hidden="true">*</em></label>
+          <div class="field__control"><textarea class="input" id="fMessage" name="message" maxlength="5000" placeholder="Enter your message"></textarea></div>
+        </div>
+        <div class="field">
+          <span class="field__label">Attachment</span>
+          <div class="field__control file">
+            <input class="sr-only" id="fFile" name="file" type="file" accept=".ai,.psd,.pdf,.png,.jpg,.jpeg,.webp,.eps,.tif,.tiff,.zip">
+            <label class="file__button" for="fFile">Choose file</label>
+            <span class="file__name">No file selected</span>
+            <button class="file__clear" type="button" hidden>Remove</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field__label">Privacy <em aria-hidden="true">*</em></span>
+          <div class="field__control agree">
+            <label><input type="checkbox" name="agree"> I agree to the collection and use of my personal information.</label>
+            <button type="button" data-privacy-open>View details</button>
+          </div>
+        </div>
+        <div class="website-field" aria-hidden="true"><label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="inquiry-form__submit">
+          <p class="form-message" role="alert"></p>
+          <button class="btn-fill" type="submit">Contact Us</button>
+        </div>
+      </form>
+
+      <div class="inquiry-done" data-inquiry-done tabindex="-1" hidden>
+        <h2>Your inquiry has been received.</h2>
+        <p>We will review your message<br>and reply to the email address you provided.</p>
+        <a class="btn-outline" href="/en">Home</a>
+      </div>
+    </section>
+
+    <!-- 개인정보 전문 (임시 문구 — 공개 전 디피로드 확인 필요) -->
+    <dialog class="modal" data-privacy aria-labelledby="privacyTitle">
+      <h2 id="privacyTitle">Consent to Collection and Use of Personal Information</h2>
+      <h3>Information collected</h3>
+      <p>Name, phone number, email address, message and attachment</p>
+      <h3>Purpose</h3>
+      <p>To review, discuss and respond to quote and product inquiries</p>
+      <h3>Retention period</h3>
+      <p>Kept for one year after your inquiry is resolved, then destroyed. Where the law requires longer retention, it is kept for that period.</p>
+      <h3>Right to refuse</h3>
+      <p>You may refuse consent, but you will not be able to submit an online inquiry.</p>
+      <button class="btn-outline" type="button" data-privacy-close>Close</button>
+    </dialog>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="../assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="../assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : HYUN SUK JUNG<br>
+          ADDRESS : 2F, 173 3gongdan-ro, Buk-gu, Daegu, Republic of Korea<br>
+          TEL : <a href="tel:+82-53-294-2775">+82-53-294-2775</a><br>
+          FAX : +82-53-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/seed-i18n.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/sub.js" defer></script>
+</body>
+</html>

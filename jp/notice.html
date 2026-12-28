@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お知らせ | DPROAD</title>
+  <meta name="description" content="DPROADの最新情報とサービスのご案内をお届けします。">
+  <link rel="canonical" href="https://dproad.com/jp/notice">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/notice">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp/notice">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en/notice">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/notice">
+
+  <!-- Fonts (일본어: Pretendard JP) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+
+  <!-- AOS (스크롤 등장 애니메이션) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (한국어 페이지와 공용) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animation.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body class="sub-page" data-page="notice">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/jp.php" aria-label="DPROAD ホーム">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="メニューを開く" data-label-open="メニューを開く" data-label-close="メニューを閉じる">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="メインメニュー">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/products">全製品</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/jp/products?category=towel">タオル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=cooling-towel"><span>クーリングタオル</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=sports-towel"><span>スポーツタオル</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=slogan-towel"><span>両面スローガン</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/jp/products?category=fashion">ファッション</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=uniform"><span>ユニフォーム</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=sports-goods"><span>スポーツ用品</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/jp/products?category=lifestyle">ライフスタイル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=mouse-pad"><span>マウスパッド</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=coaster"><span>コースター</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=bath-mat"><span>バスマット</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/jp/products?category=leisure">レジャー/トラベル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=blanket"><span>ブランケット</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=picnic-mat"><span>ピクニックマット</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/jp/transfer-paper">転写紙</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/transfer-paper"><span>転写紙のご紹介</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/inquiry">コミュニティ</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/inquiry"><span>お問い合わせ・お見積り</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/notice"><span>お知らせ</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/competitiveness"><span>企業の強み</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/about"><span>企業紹介</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="言語選択（現在：日本語）">JP</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link" href="/notice" lang="ko" hreflang="ko">KR</a></li>
+            <li><a class="lang-switch__link is-current" href="/jp/notice" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link" href="/en/notice" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="page-head__category">コミュニティ</p>
+      <h1 class="page-head__title">お知らせ</h1>
+    </div>
+    <div class="page-visual" style="--visual-dim: rgba(9, 11, 48, 0.21)">
+      <img src="../assets/images/sub/hero-notice.webp" width="1920" height="599" alt="歩くビジネスパーソンたち">
+    </div>
+
+    <section class="notice-board container">
+      <h2 class="head-title" data-aos="fade-up">DPROADの最新情報と<br>サービスのご案内をお届けします。</h2>
+      <ul class="notice-board__grid" data-notice-grid></ul>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="../assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="../assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : HYUN SUK JUNG<br>
+          ADDRESS : 大韓民国 大邱広域市 北区 3工団路 173 2階 DPROAD<br>
+          TEL : <a href="tel:+82-53-294-2775">+82-53-294-2775</a><br>
+          FAX : +82-53-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/seed-i18n.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/sub.js" defer></script>
+</body>
+</html>

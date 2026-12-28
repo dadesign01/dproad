@@ -1,0 +1,198 @@
+/* =========================================================
+   DPROAD — animation.css (애니메이션 / 트랜지션)
+   Figma 프로토타입에서 확인된 값만 적용
+   - Figma "Ease out" = cubic-bezier(0, 0, 0.58, 1)
+   ========================================================= */
+
+:root {
+  --ease-figma-out: cubic-bezier(0, 0, 0.58, 1);
+  --duration-card-hover: 0.6s;   /* Group 52: While hovering → Smart animate 600ms */
+}
+
+/* ---------------------------------------------------------
+   0-1) 헤더 — 아래로 스크롤 시 위로 사라지고,
+        위로 스크롤하거나 마우스가 헤더 영역에 오면 위에서 내려옴
+   --------------------------------------------------------- */
+.site-header {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* 스크롤 시 블러·글자색이 부드럽게 전환 */
+.site-header::before { transition: opacity 0.3s var(--ease-figma-out); }
+.site-header__logo,
+.lang-switch__current,
+.gnb__link,
+.gnb__sub-link { transition: color 0.3s var(--ease-figma-out); }
+
+/* ---------------------------------------------------------
+   0) GNB3 — 밑줄 0.3s / 서브메뉴 바 0.3s / 서브 항목 0.25s (Figma)
+      닫힐 때는 잠깐 늦게 닫혀 메뉴 사이를 옮길 때 깜빡이지 않음
+   --------------------------------------------------------- */
+.gnb__link::after { transition: transform 0.3s var(--ease-figma-out); }
+.gnb__sub { transition: clip-path 0.3s var(--ease-figma-out) 0.15s, visibility 0s 0.45s; }
+.gnb__item:hover .gnb__sub,
+.gnb__item:focus-within .gnb__sub { transition-delay: 0s; }
+.gnb__sub-link { transition-duration: 0.25s; }
+.gnb__sub-link span { transition: background-size 0.25s var(--ease-figma-out); }
+
+/* 언어 선택 드롭다운 */
+.lang-switch__panel {
+  transition:
+    grid-template-rows 0.45s var(--ease-figma-out),
+    opacity 0.2s var(--ease-figma-out);
+}
+.lang-switch__current::after {
+  transition: transform 0.3s var(--ease-figma-out), margin-top 0.3s var(--ease-figma-out);
+}
+
+/* ---------------------------------------------------------
+   1) 제품 카드 Hover (Figma Group 52, 베리언트2~10)
+      - 이미지 radius 변형
+      - 딤(rgba 0,0,0,.3) 페이드 인
+      - 라벨 opacity 0→1, 30px 위로 이동
+   --------------------------------------------------------- */
+.product-card__media,
+.product-card__media::after,
+.product-card__label {
+  transition-duration: var(--duration-card-hover);
+  transition-timing-function: var(--ease-figma-out);
+}
+.product-card__media { transition-property: border-radius; }
+.product-card__media::after { transition-property: opacity; }
+.product-card__label {
+  transition-property: opacity, transform;
+  will-change: opacity, transform;
+}
+
+/* ---------------------------------------------------------
+   2) CORE 자동 전환 (Figma Group 45, 기본 → 베리언트6 반복)
+      진행 바: 3s / 콘텐츠 전환: 0.5s — 지속시간은 JS가
+      --core-duration 변수로 단계마다 지정
+   --------------------------------------------------------- */
+.core {
+  --core-duration: 0s;
+}
+
+.core-tabs__progress {
+  transition: clip-path var(--core-duration) var(--ease-figma-out);
+}
+
+.core-slide,
+.core-text {
+  transition: opacity var(--core-duration) var(--ease-figma-out);
+}
+
+.core-text { opacity: 0; }
+.core-text.is-active { opacity: 1; }
+
+/* 슬라이드 레이어 (상단 레이어가 사라지며 아래 레이어 노출) */
+.core-slide.is-hidden { opacity: 0; }
+
+/* 섹션 등장 후 1~9번 카드에 Hover 상태를 순차로 미리 보여줌 (animation.js · initProductPreview) */
+.product-card__link.is-preview .product-card__media { border-radius: var(--radius-hover); }
+.product-card__link.is-preview .product-card__media img { transform: scale(1.2); }
+.product-card__link.is-preview .product-card__media::after { opacity: 1; }
+/* 미리보기에서는 제품명(.product-card__label)을 표시하지 않음 — 실제 :hover 시에만 노출 */
+
+/* 카드 Hover 시 이미지 1.2배 확대 (카드 radius 전환과 동일 속도) */
+.product-card__media img {
+  transition: transform var(--duration-card-hover) var(--ease-figma-out);
+}
+
+/* ---------------------------------------------------------
+   4) 라인 버튼 Hover — 흰색 배경이 왼쪽 → 오른쪽으로 게이지처럼 채워짐
+   --------------------------------------------------------- */
+.btn-line {
+  transition: color 0.4s var(--ease-figma-out);
+}
+.btn-line::before {
+  transition: transform 0.4s var(--ease-figma-out);
+}
+
+/* ---------------------------------------------------------
+   5) 공지 카드 Hover — 회색 → 파란색
+   --------------------------------------------------------- */
+.notice-card__link,
+.notice-card__title,
+.notice-card__excerpt,
+.notice-card__date {
+  transition: background-color 0.3s var(--ease-figma-out), color 0.3s var(--ease-figma-out);
+}
+
+/* ---------------------------------------------------------
+   5-1) CTA 배경 — AOS 등장 후 배경 이미지만 1.4배 확대
+        (.cta 에 data-aos="cta-zoom" → 노출 시 aos-animate 부여)
+   --------------------------------------------------------- */
+.cta::before {
+  transform: scale(1);
+  transition: transform 3s var(--ease-figma-out) 0.2s;
+  will-change: transform;
+}
+.cta.aos-animate::before {
+  transform: scale(1.4);
+}
+
+/* ---------------------------------------------------------
+   6) Hero 슬라이드 배너 — 트랙 이동은 animation.js 에서 transition 지정
+   --------------------------------------------------------- */
+/* 들어오는 배너의 글자가 아래에서 30px 올라오며 나타남 (Figma 0.8s ease-in-out) */
+.hero.is-ready .hero__title,
+.hero.is-ready .hero__desc,
+.hero.is-ready .hero__btn {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out, color 0.35s var(--ease-figma-out);
+}
+.hero.is-ready .is-active .hero__title,
+.hero.is-ready .is-active .hero__desc,
+.hero.is-ready .is-active .hero__btn { opacity: 1; transform: none; }
+.hero__btn::before { transition-duration: 0.35s; }
+
+
+/* ---------------------------------------------------------
+   7) Footer 슬로건 — 형광펜 하이라이트 (왼쪽 → 오른쪽)
+      .is-slot-ready  : JS 초기화 완료, 하이라이트 비움
+      .is-slot-played : 화면 진입 → 채움 시작
+   --------------------------------------------------------- */
+:root { --duration-highlight: 1.3s; }   /* 슬롯의 Y 종료 시점(약 1.4s)에 맞춤 */
+
+.footer-slogan.is-slot-ready .footer-slogan__highlight::before {
+  clip-path: inset(-20px 100% -20px 0);
+  transition: clip-path var(--duration-highlight) cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+}
+.footer-slogan.is-slot-played .footer-slogan__highlight::before {
+  clip-path: inset(-20px 0 -20px 0);
+}
+
+.footer-slogan.is-slot-ready .footer-slogan__dot--end {
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.2s ease-out, transform 0.3s var(--ease-figma-out);
+  transition-delay: calc(var(--duration-highlight) + 0.1s);
+}
+.footer-slogan.is-slot-played .footer-slogan__dot--end {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------------------------------------------------------
+   3) 모바일 메뉴 (Figma에 정의 없음 — 반응형 동작용 최소 전환)
+   --------------------------------------------------------- */
+.gnb,
+.menu-toggle__bar {
+  transition-duration: 0.3s;
+  transition-timing-function: var(--ease-figma-out);
+}
+
+/* ---------------------------------------------------------
+   모션 감소 설정 대응
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

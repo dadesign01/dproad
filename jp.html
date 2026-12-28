@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- 일본어 메인페이지 — 실제 주소: https://dproad.com/jp.php (vercel.json 에서 /jp.php → /jp.html 연결) -->
+  <title>DPROAD | 技術に集中し、品質で信頼を築く</title>
+  <meta name="description" content="素材への理解から始まった、新しいものづくりの基準。DPROAD。デジタルプリントの技術力、多様なプリント素材・ソリューション、カスタムOEM製作。">
+  <link rel="canonical" href="https://dproad.com/jp.php">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp.php">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/">
+
+  <!-- Fonts (일본어: Pretendard JP) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+
+  <!-- AOS (스크롤 등장 애니메이션) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (한국어 페이지와 공용) -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animation.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="is-home">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/jp.php" aria-label="DPROAD ホーム">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="メニューを開く" data-label-open="メニューを開く" data-label-close="メニューを閉じる">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="メインメニュー">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/products">全製品</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/jp/products?category=towel">タオル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=cooling-towel"><span>クーリングタオル</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=sports-towel"><span>スポーツタオル</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=slogan-towel"><span>両面スローガン</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/jp/products?category=fashion">ファッション</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=uniform"><span>ユニフォーム</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=sports-goods"><span>スポーツ用品</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/jp/products?category=lifestyle">ライフスタイル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=mouse-pad"><span>マウスパッド</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=coaster"><span>コースター</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=bath-mat"><span>バスマット</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/jp/products?category=leisure">レジャー/トラベル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=blanket"><span>ブランケット</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=picnic-mat"><span>ピクニックマット</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/jp/transfer-paper">転写紙</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/transfer-paper"><span>転写紙のご紹介</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/inquiry">コミュニティ</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/inquiry"><span>お問い合わせ・お見積り</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/notice"><span>お知らせ</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/competitiveness"><span>企業の強み</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/about"><span>企業紹介</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="言語選択（現在：日本語）">JP</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link" href="/" lang="ko" hreflang="ko">KR</a></li>
+            <li><a class="lang-switch__link is-current" href="/jp.php" lang="ja" hreflang="ja" aria-current="page">JP</a></li>
+            <li><a class="lang-switch__link" href="/en" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= Hero ================= -->
+    <section class="hero" aria-roledescription="carousel" aria-label="メインバナー" data-hero-slider>
+      <div class="hero__track">
+        <!-- 배너 1 -->
+        <div class="hero__slide" role="group" aria-roledescription="slide" aria-label="1 / 2">
+          <div class="hero__inner">
+            <div class="hero__text">
+              <h1 class="hero__title">技術に集中し、<br>品質で信頼を築く。</h1>
+              <p class="hero__desc">素材への理解から始まった、新しいものづくりの基準。DPROAD。</p>
+              <a class="btn-line hero__btn" href="/jp/products">全製品&nbsp;&nbsp;→</a>
+            </div>
+            <figure class="hero__visual">
+              <img src="assets/images/core-technology.webp" width="670" height="502" alt="DPROADのデジタルプリント・スカーフ製品">
+            </figure>
+          </div>
+        </div>
+
+        <!-- 배너 2 -->
+        <div class="hero__slide hero__slide--transfer" role="group" aria-roledescription="slide" aria-label="2 / 2">
+          <div class="hero__inner">
+            <div class="hero__text">
+              <h2 class="hero__title">鮮明な表現のための<br>素材の違い</h2>
+              <p class="hero__desc">多様な用途と作業条件に合わせた、DPROADの転写紙ソリューション</p>
+              <a class="btn-line hero__btn" href="/jp/transfer-paper">転写紙のご紹介&nbsp;&nbsp;→</a>
+            </div>
+            <figure class="hero__visual">
+              <img src="assets/images/sub/hero-transfer.webp" width="1672" height="941" alt="転写紙にデジタルプリントする印刷機">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MADE BY DPROAD (製品グリッド) ================= -->
+    <section class="products" aria-labelledby="productsTitle" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+      <div class="container">
+        <h2 class="section-title products__title" id="productsTitle">MADE BY <span class="text-accent">DPROAD</span></h2>
+        <p class="products__desc">DPROADの技術力が生み出す、ものづくりの違い</p>
+
+        <ul class="product-grid">
+          <li class="product-card product-card--slogan-towel">
+            <a class="product-card__link" href="/jp/product?id=slogan-towel">
+              <span class="product-card__media"><img src="assets/images/product-slogan-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">両面スローガン</span>
+            </a>
+          </li>
+          <li class="product-card product-card--photo-towel">
+            <a class="product-card__link" href="/jp/products?category=towel">
+              <span class="product-card__media"><img src="assets/images/product-photo-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">フォトタオル</span>
+            </a>
+          </li>
+          <li class="product-card product-card--bath-mat-rug">
+            <a class="product-card__link" href="/jp/product?id=bath-mat">
+              <span class="product-card__media"><img src="assets/images/product-bath-mat-rug.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">バスマット・ラグ</span>
+            </a>
+          </li>
+          <li class="product-card product-card--folding-mat">
+            <a class="product-card__link" href="/jp/product?id=picnic-mat">
+              <span class="product-card__media"><img src="assets/images/product-folding-mat.webp" width="900" height="600" alt="" loading="lazy"></span>
+              <span class="product-card__label">折りたたみ式<br>レジャーシート</span>
+            </a>
+          </li>
+          <li class="product-card product-card--blanket">
+            <a class="product-card__link" href="/jp/product?id=blanket">
+              <span class="product-card__media"><img src="assets/images/product-blanket.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">ブランケット</span>
+            </a>
+          </li>
+          <li class="product-card product-card--tea-coaster">
+            <a class="product-card__link" href="/jp/product?id=coaster">
+              <span class="product-card__media"><img src="assets/images/product-tea-coaster.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">ティーコースター</span>
+            </a>
+          </li>
+          <li class="product-card product-card--beach-towel">
+            <a class="product-card__link" href="/jp/products?category=towel">
+              <span class="product-card__media"><img src="assets/images/product-beach-towel.webp" width="900" height="900" alt="" loading="lazy"></span>
+              <span class="product-card__label">ビーチタオル</span>
+            </a>
+          </li>
+          <li class="product-card product-card--printing-fabric">
+            <a class="product-card__link" href="/jp/inquiry">
+              <span class="product-card__media"><img src="assets/images/product-printing-fabric.webp" width="900" height="600" alt="" loading="lazy"></span>
+              <span class="product-card__label">印刷用生地</span>
+            </a>
+          </li>
+          <li class="product-card product-card--coating-solution">
+            <a class="product-card__link" href="/jp/inquiry">
+              <span class="product-card__media"><img src="assets/images/product-coating-solution.webp" width="900" height="676" alt="" loading="lazy"></span>
+              <span class="product-card__label">生地コーティング<br>ソリューション</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= CORE ================= -->
+    <section class="core" aria-labelledby="coreTitle" data-core-slider data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+      <h2 class="section-title core__title" id="coreTitle">CORE</h2>
+
+      <div class="core__frame">
+        <div class="core__body">
+          <div class="core__content">
+            <article class="core-text is-active" data-core-index="0">
+              <p class="core-text__tag">TECHNOLOGY</p>
+              <h3 class="core-text__title">デジタルプリントの技術力</h3>
+              <p class="core-text__desc">継続的な技術開発と素材ごとの特性への理解をもとに、<br>精緻なプリント品質を追求しています。</p>
+            </article>
+            <article class="core-text core-text--sub" data-core-index="1" aria-hidden="true">
+              <p class="core-text__tag">SOLUTIONS</p>
+              <h3 class="core-text__title">多様なプリント素材とソリューション</h3>
+              <p class="core-text__desc">転写紙・インク・コーティングソリューション・プリント生地まで、<br>多様な製作条件に対応する素材の競争力を備えています。</p>
+            </article>
+            <article class="core-text core-text--sub" data-core-index="2" aria-hidden="true">
+              <p class="core-text__tag">OEM</p>
+              <h3 class="core-text__title">オリジナルグッズ・完成品の製作</h3>
+              <p class="core-text__desc">スポーツ・キャラクターグッズから、タオル・ブランケットなど多様なファブリック製品まで、<br>お客様の製作目的に合わせたOEM生産を行っています。</p>
+            </article>
+          </div>
+
+          <div class="core__visual">
+            <figure class="core-slide core-slide--oem" data-core-slide="2">
+              <img src="assets/images/core-oem.webp" width="1000" height="914" alt="DPROADのOEM製作製品" loading="lazy">
+            </figure>
+            <figure class="core-slide core-slide--solutions" data-core-slide="1">
+              <img src="assets/images/core-solutions.webp" width="1000" height="750" alt="DPROADのプリントソリューション製作物" loading="lazy">
+            </figure>
+            <figure class="core-slide core-slide--technology" data-core-slide="0">
+              <img src="assets/images/core-technology.webp" width="1000" height="750" alt="DPROADのデジタルプリント・スカーフ" loading="lazy">
+            </figure>
+          </div>
+        </div>
+
+        <div class="core-tabs">
+          <div class="core-tabs__inner">
+            <ul class="core-tabs__list">
+              <li class="core-tabs__item">TECHNOLOGY</li>
+              <li class="core-tabs__item">SOLUTIONS</li>
+              <li class="core-tabs__item">OEM</li>
+            </ul>
+            <div class="core-tabs__progress" aria-hidden="true">
+              <ul class="core-tabs__list core-tabs__list--active">
+                <li class="core-tabs__item">TECHNOLOGY</li>
+                <li class="core-tabs__item">SOLUTIONS</li>
+                <li class="core-tabs__item">OEM</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOTICE ================= -->
+    <section class="notice" aria-labelledby="noticeTitle" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
+      <div class="container">
+        <h2 class="section-title notice__title" id="noticeTitle">NOTICE</h2>
+        <ul class="notice-list" data-home-notices>
+          <li class="notice-card">
+            <a class="notice-card__link" href="/jp/notice-view?id=website-renewal">
+              <h3 class="notice-card__title">DPROADホームページリニューアルのお知らせ</h3>
+              <p class="notice-card__excerpt">こんにちは、DPROADです。DPROAD公式ホームページが新しくリニューアルされました。今回のホームページ ...</p>
+              <time class="notice-card__date" datetime="2026-12-21">26.12.21</time>
+            </a>
+          </li>
+          <li class="notice-card">
+            <a class="notice-card__link" href="/jp/notice-view?id=texfuture-tokyo">
+              <h3 class="notice-card__title">TEXFUTURE TOKYO BY PERFORMANC...</h3>
+              <p class="notice-card__excerpt">こんにちは、DPROADです。2026年10月21日〜2026年10月22日に東京で開催されるTEXTFUT...</p>
+              <time class="notice-card__date" datetime="2026-10-01">26.10.01</time>
+            </a>
+          </li>
+          <li class="notice-card">
+            <a class="notice-card__link" href="/jp/notice-view?id=print-quality-process">
+              <h3 class="notice-card__title">DPROAD 印刷品質管理プロセスのご案内</h3>
+              <p class="notice-card__excerpt">こんにちは、DPROADです。DPROADは、お客様に一貫した品質と完成度の高い印刷物をお届けするため ...</p>
+              <time class="notice-card__date" datetime="2026-09-15">26.09.15</time>
+            </a>
+          </li>
+        </ul>
+
+        <!-- ================= CTA ================= -->
+        <div class="cta" data-aos="cta-zoom" data-aos-anchor-placement="top-bottom">
+          <h2 class="cta__title">良い仕上がりは、<br>良い技術から始まります。</h2>
+          <p class="cta__desc">プリント技術と生産の経験をもとに、お客様の多様な製作ニーズにお応えします。</p>
+          <a class="btn-line cta__btn" href="/jp/inquiry">お問い合わせ</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : HYUN SUK JUNG<br>
+          ADDRESS : 大韓民国 大邱広域市 北区 3工団路 173 2階 DPROAD<br>
+          TEL : <a href="tel:+82-53-294-2775">+82-53-294-2775</a><br>
+          FAX : +82-53-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/animation.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/seed.js" defer></script>
+  <script src="js/seed-i18n.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/sub.js" defer></script>
+</body>
+</html>

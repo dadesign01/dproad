@@ -1,0 +1,542 @@
+/* =========================================================
+   DPROAD — sub.js (서브페이지 화면 구성·인터랙션)
+   <body data-page="..."> 값에 따라 필요한 부분만 실행합니다.
+   데이터는 모두 store.js(window.DStore)를 통해 가져옵니다.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var T = window.DPROAD_I18N.text, LANG = window.DPROAD_I18N.lang;      // 언어별 문안 (i18n.js)
+  var params = new URLSearchParams(location.search);
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 공통 도구 ---------- */
+  // 태그 생성: el("a", { class: "x", href: "/" }, ["텍스트", 노드])
+  function el(tag, attrs, children) {
+    var node = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { if (attrs[k] !== null && attrs[k] !== undefined && attrs[k] !== false) node.setAttribute(k, attrs[k]); });
+    [].concat(children || []).forEach(function (c) { if (c !== null && c !== undefined) node.append(c); });
+    return node;
+  }
+  // **굵게** 만 지원하는 안전한 본문 출력 (HTML 태그는 글자로 표시)
+  function richText(node, text) {
+    String(text || "").split(/\*\*(.+?)\*\*/g).forEach(function (part, i) {
+      if (part) node.append(i % 2 ? el("strong", {}, part) : part);
+    });
+    return node;
+  }
+  function safeSrc(src) { src = src || ""; if (/^\/?assets\//.test(src)) return (window.DPROAD_FILE_ROOT || "/") + src.replace(/^\//, ""); return /^(https?:\/\/|\/|data:image\/)/i.test(src) ? src : ""; }
+  function safeColor(c) { return /^#[0-9a-f]{3,8}$/i.test(c || "") ? c : ""; }
+
+  // 제품 이미지: cover(꽉 채움) / contain(배경색 위에 제품만) / 등록 전이면 "이미지 영역" 표시
+  function imageNode(image, alt, lazy) {
+    if (!image || !image.src) return el("span", { class: "no-image" }, T.noImage);
+    return el("img", { src: safeSrc(image && image.src), alt: alt || "", class: image && image.fit === "contain" ? "img-contain" : "img-cover", loading: lazy ? "lazy" : null });
+  }
+  function imageStyle(image) { var bg = safeColor(image && image.bg); return bg ? "--thumb-bg:" + bg : null; }
+
+  function showState(box, message, link) {
+    box.replaceChildren(el("div", { class: "state-message", role: "status" }, [el("p", {}, message), link ? el("a", { class: "btn-outline", href: link.href }, link.text) : null]));
+  }
+  function loadError(box) { return function (err) { console.error(err); showState(box, T.loadError); refreshAos(); }; }
+  function refreshAos() { if (window.DPROAD_refreshAos) window.DPROAD_refreshAos(); }
+  function formatDate(iso, short) { return iso ? iso.slice(short ? 2 : 0, 10).replace(/-/g, ".") : ""; }
+
+  // 화면에 들어올 때 한 번 실행
+  function onView(node, callback, ratio) {
+    if (!node) return;
+    if (!("IntersectionObserver" in window)) { callback(); return; }
+    var io = new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { io.disconnect(); callback(); }
+    }, { rootMargin: "0px 0px -" + Math.round((ratio || 0.2) * 100) + "% 0px" });
+    io.observe(node);
+  }
+  // 화면에 보이는 동안에만 반복 실행
+  function loopInView(node, step, delay) {
+    var timer = null, visible = false;
+    function run() { window.clearTimeout(timer); if (visible && !document.hidden) timer = window.setTimeout(function () { step(); run(); }, delay()); }
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; run(); }).observe(node);
+    document.addEventListener("visibilitychange", run);
+    return run;
+  }
+
+  /* -------------------------------------------------------
+     GNB: 카테고리 이름과 그 아래 제품을 등록된 데이터로 갱신
+     (관리자 페이지에서 제품을 등록·삭제하면 메뉴에도 반영. 실패하면 HTML에 있는 기본 메뉴 유지)
+  ------------------------------------------------------- */
+  function productUrl(p) { return T.base + "/product?id=" + encodeURIComponent(p.id); }
+
+  function syncGnb() {
+    Promise.all([DStore.categories(), DStore.menuProducts()]).then(function (r) {
+      if (!r[0].length) return;
+      $$("[data-gnb-category]").forEach(function (item) {
+        var key = item.dataset.gnbCategory;
+        var category = r[0].find(function (c) { return c.key === key; });
+        if (!category) return;
+        var rows = r[1].filter(function (p) { return p.category === key; });
+        $(".gnb__link", item).textContent = category.name;
+        $(".gnb__sub", item).hidden = !rows.length;
+        $(".gnb__sub-list", item).replaceChildren.apply($(".gnb__sub-list", item), rows.map(function (p) {
+          return el("li", {}, el("a", { class: "gnb__sub-link", href: productUrl(p) }, el("span", {}, p.name)));
+        }));
+      });
+      window.DPROAD_alignSubMenus();
+    }).catch(function (err) { console.error(err); });
+  }
+
+  /* -------------------------------------------------------
+     제품 목록
+     /products                 전체 제품 — 카테고리별 대제목 아래에 나열
+     /products?category=towel  해당 카테고리만
+  ------------------------------------------------------- */
+  function productGrid(rows) {
+    return el("ul", { class: "lineup-grid" }, rows.map(function (p) {
+      var image = p.images[0];
+      return el("li", { "data-aos": "fade-up" }, el("a", { class: "lineup-card", href: productUrl(p) }, [
+        el("span", { class: "lineup-card__thumb", style: imageStyle(image) }, imageNode(image, "", true)),
+        el("span", { class: "lineup-card__name" }, p.name)
+      ]));
+    }));
+  }
+
+  function pageProducts() {
+    var box = $("[data-product-list]");
+    var key = params.get("category");
+    Promise.all([DStore.categories(), DStore.products(key)]).then(function (r) {
+      var category = key ? r[0].find(function (c) { return c.key === key; }) : { name: T.all, intro: T.allIntro };
+      if (!category) { showState(box, T.noCategory, { href: T.base + "/products", text: T.all }); return; }
+      $("[data-category-name]").textContent = category.name;
+      $("[data-category-intro]").textContent = category.intro;
+      document.title = category.name + " | " + T.lineup + " | DPROAD";
+      if (!r[1].length) { showState(box, T.noProducts); return; }
+      if (key) box.replaceChildren(productGrid(r[1]));
+      else box.replaceChildren.apply(box, r[0].map(function (c) {
+        var rows = r[1].filter(function (p) { return p.category === c.key; });
+        return rows.length ? el("section", { class: "lineup-group", id: c.key }, [el("h2", { class: "lineup-group__title" }, c.name), productGrid(rows)]) : "";
+      }));
+      refreshAos();
+    }).catch(loadError(box));
+  }
+
+  /* -------------------------------------------------------
+     제품 상세보기 (/product?id=cooling-towel)
+  ------------------------------------------------------- */
+  function pageProduct() {
+    var root = $("[data-product]");
+    DStore.product(params.get("id") || "").then(function (p) {
+      if (!p) { showState(root, T.noProduct, { href: T.base + "/products", text: T.all }); return; }
+      return DStore.categories().then(function (cats) {
+        var category = cats.find(function (c) { return c.key === p.category; }) || { name: "", intro: "" };
+        var inquiryUrl = T.base + "/inquiry?type=" + encodeURIComponent("견적 문의") + "&product=" + encodeURIComponent(p.name);
+        document.title = p.name + " | " + category.name + " | DPROAD";
+        $("[data-category-name]").textContent = category.name;
+        $("[data-category-intro]").textContent = category.intro;
+
+        var parts = [
+          el("div", { class: "product-top" }, [
+            buildGallery(p),
+            el("div", { class: "product-info" }, [
+              el("p", { class: "product-info__category" }, category.name),
+              el("h2", { class: "product-info__name" }, p.name),
+              p.summary ? el("p", { class: "product-info__summary" }, p.summary) : null,
+              p.specs.length ? el("dl", { class: "product-specs" }, p.specs.map(function (s) { return el("div", {}, [el("dt", {}, s.label), el("dd", {}, s.value)]); })) : null,
+              el("a", { class: "btn-fill product-info__cta", href: inquiryUrl }, [T.inquire, el("span", { "aria-hidden": "true" }, "→")])
+            ])
+          ])
+        ];
+        if (p.description) {
+          parts.push(el("section", { class: "product-desc", "data-aos": "fade-up" }, [
+            el("h2", { class: "product-desc__label" }, p.name), richText(el("div", { class: "product-desc__text rich-text" }), p.description)
+          ]));
+        }
+        if (p.detail_blocks.length) {
+          parts.push(el("div", { class: "product-blocks" }, p.detail_blocks.map(function (b, i) {
+            if (b.type === "image" && !b.src) return el("div", { class: "product-blocks__empty" });   // 이미지 등록 전 빈 자리
+            return b.type === "image"
+              ? el("img", { src: safeSrc(b.src), alt: p.name + " " + T.detailImage + " " + (i + 1), loading: "lazy" })
+              : richText(el("p", { class: "product-blocks__text rich-text" }), b.text);
+          })));
+        }
+        if (p.guides.length) {
+          parts.push(el("section", { class: "product-guide" }, [el("h2", { class: "product-guide__title" }, p.guide_title || T.info)].concat(p.guides.map(function (g) {
+            return el("div", { class: "product-guide__group" }, [el("h3", {}, g.title), el("ul", {}, g.items.map(function (t) { return el("li", {}, t); }))]);
+          }))));
+        }
+        parts.push(el("div", { class: "product-cta btn-center" }, el("a", { class: "btn-fill", href: inquiryUrl }, T.inquire)));
+        root.replaceChildren.apply(root, parts);
+        refreshAos();
+      });
+    }).catch(loadError(root));
+  }
+
+  // 대표 이미지 슬라이더: 2초 정지 + 0.6초 이동 (Figma), 2장 이상일 때만 동작
+  function buildGallery(p) {
+    var images = p.images.length ? p.images : [{}], count = images.length;
+    var track = el("div", { class: "gallery__track" }, images.map(function (im, i) {
+      return el("div", { class: "gallery__slide", style: imageStyle(im) }, imageNode(im, p.name + (count > 1 ? " " + (i + 1) : "")));
+    }));
+    var stage = el("div", { class: "gallery__stage thumb" }, track);
+    stage.style.display = "block";
+    var box = el("div", { class: "gallery" }, stage);
+    if (count < 2) return box;
+
+    var firstClone = track.children[0].cloneNode(true);
+    firstClone.setAttribute("aria-hidden", "true");
+    track.append(firstClone);
+    var bars = images.map(function () { return el("span"); });
+    var thumbs = images.map(function (im, i) {
+      var b = el("button", { class: "gallery__thumb", type: "button", "aria-label": T.showImage.replace("{n}", i + 1) }, el("span", { class: "thumb", style: imageStyle(im) }, imageNode(im, "")));
+      b.addEventListener("click", function () { go(i); });
+      return b;
+    });
+    var prev = el("button", { class: "gallery__arrow gallery__arrow--prev", type: "button", "aria-label": T.prevImage });
+    var next = el("button", { class: "gallery__arrow gallery__arrow--next", type: "button", "aria-label": T.nextImage });
+    stage.append(prev, next, el("div", { class: "gallery__pages", "aria-hidden": "true" }, bars));
+    box.append(el("div", { class: "gallery__thumbs" }, thumbs));
+
+    var at = 0, paused = false;
+    function place(animate) {
+      track.style.transition = animate && !reducedMotion ? "transform 0.6s ease-in-out" : "none";
+      track.style.transform = "translateX(" + -at * 100 + "%)";
+      bars.concat(thumbs).forEach(function (n, i) { n.classList.toggle("is-active", i % count === at % count); });
+    }
+    function settle() { if (at === count) { at = 0; place(false); void track.offsetWidth; } }
+    function go(i) {
+      settle();
+      if (i < 0) { at = count; place(false); void track.offsetWidth; i = count - 1; }
+      at = i;
+      place(true);
+      restart();
+    }
+    prev.addEventListener("click", function () { go((at % count) - 1); });
+    next.addEventListener("click", function () { go((at % count) + 1); });
+    // 모바일 좌우 밀기
+    var startX = null;
+    stage.addEventListener("touchstart", function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", function (e) {
+      var dx = startX === null ? 0 : e.changedTouches[0].clientX - startX;
+      startX = null;
+      if (Math.abs(dx) > 40) go((at % count) + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    ["mouseenter", "focusin"].forEach(function (n) { box.addEventListener(n, function () { paused = true; }); });
+    ["mouseleave", "focusout"].forEach(function (n) { box.addEventListener(n, function () { paused = false; }); });
+    place(false);
+    var restart = reducedMotion ? function () {} : loopInView(stage, function () { if (!paused) { settle(); at += 1; place(true); } }, function () { return 2600; });
+    return box;
+  }
+
+  /* -------------------------------------------------------
+     견적 및 문의 (/inquiry?type=견적 문의&product=쿨링 타올)
+  ------------------------------------------------------- */
+  function pageInquiry() {
+    var form = $("[data-inquiry-form]");
+    var select = $("[data-select]", form);
+    var button = $(".select__button", select), list = $(".select__list", select), typeInput = $("[name=type]", form);
+    var options = $$("li", list);
+    var focusAt = -1;
+
+    function setType(value) {
+      typeInput.value = value;
+      var chosen = options.find(function (o) { return o.dataset.value === value; });   // 접수 값은 한국어, 화면은 각 언어
+      button.firstElementChild.textContent = chosen ? chosen.textContent : T.selectType;
+      button.classList.toggle("is-empty", !value);
+      options.forEach(function (o) { o.setAttribute("aria-selected", String(o.dataset.value === value)); });
+      // 견적 문의일 때만 희망 제작 제품·제작수량 표시 (스토리보드 18p)
+      $$("[data-quote-only]", form).forEach(function (f) { f.hidden = value !== "견적 문의"; });
+      clearError(select.closest(".field"));
+    }
+    function openList(open) {
+      list.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+      if (open) moveFocus(Math.max(0, options.findIndex(function (o) { return o.dataset.value === typeInput.value; })));
+      else button.removeAttribute("aria-activedescendant");
+    }
+    function moveFocus(i) {
+      focusAt = (i + options.length) % options.length;
+      options.forEach(function (o, n) { o.classList.toggle("is-focus", n === focusAt); });
+      button.setAttribute("aria-activedescendant", options[focusAt].id);
+    }
+    button.addEventListener("click", function () { openList(list.hidden); });
+    button.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        if (list.hidden) openList(true); else moveFocus(focusAt + (e.key === "ArrowDown" ? 1 : -1));
+      } else if (!list.hidden && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault(); setType(options[focusAt].dataset.value); openList(false);
+      } else if (e.key === "Escape" || e.key === "Tab") openList(false);
+    });
+    options.forEach(function (o) { o.addEventListener("click", function () { setType(o.dataset.value); openList(false); button.focus(); }); });
+    document.addEventListener("click", function (e) { if (!select.contains(e.target)) openList(false); });
+
+    var wanted = params.get("type");
+    setType(options.some(function (o) { return o.dataset.value === wanted; }) ? wanted : "");
+    if (params.get("product")) form.elements.product.value = params.get("product").slice(0, 200);
+
+    // 첨부파일
+    var file = form.elements.file, fileName = $(".file__name", form), fileClear = $(".file__clear", form);
+    function showFile() {
+      var f = file.files[0];
+      fileName.textContent = f ? f.name : T.noFile;
+      fileName.classList.toggle("is-set", !!f);
+      fileClear.hidden = !f;
+      clearError(file.closest(".field"));
+      var wrong = !f ? "" : f.size > 50 * 1024 * 1024 ? T.fileSize : !/\.(ai|psd|pdf|png|jpe?g|webp|eps|tiff?|zip)$/i.test(f.name) ? T.fileType : "";
+      if (wrong) { file.value = ""; showFile(); showError(file.closest(".field"), wrong); }
+    }
+    file.addEventListener("change", showFile);
+    fileClear.addEventListener("click", function () { file.value = ""; showFile(); });
+
+    // 개인정보 전문보기
+    var modal = $("[data-privacy]");
+    $("[data-privacy-open]").addEventListener("click", function () { modal.showModal(); });
+    $("[data-privacy-close]").addEventListener("click", function () { modal.close(); });
+    modal.addEventListener("click", function (e) { if (e.target === modal) modal.close(); });
+
+    // 입력 확인
+    function showError(field, message) {
+      clearError(field);
+      field.classList.add("has-error");
+      $(".field__control", field).append(el("p", { class: "field__error", role: "alert" }, message));
+    }
+    function clearError(field) {
+      field.classList.remove("has-error");
+      var old = $(".field__error", field);
+      if (old) old.remove();
+    }
+    form.addEventListener("input", function (e) { var f = e.target.closest(".field"); if (f) clearError(f); });
+
+    function validate() {
+      $$(".has-error", form).forEach(clearError);
+      var v = function (n) { return form.elements[n].value.trim(); };
+      var quote = v("type") === "견적 문의";
+      var rules = [
+        ["type", !v("type"), T.errType],
+        ["product", quote && !v("product"), T.errProduct],
+        ["name", !v("name"), T.errName],
+        ["phone", !/^[0-9+()\-\s.]{7,30}$/.test(v("phone")), T.errPhone],
+        ["email", !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v("email")), T.errEmail],
+        ["quantity", quote && !v("quantity"), T.errQuantity],
+        ["message", !v("message"), T.errMessage],
+        ["agree", !form.elements.agree.checked, T.errAgree]
+      ].filter(function (r) { return r[1]; });
+      rules.forEach(function (r) { showError(form.elements[r[0]].closest(".field"), r[2]); });
+      if (rules.length) (rules[0][0] === "type" ? button : form.elements[rules[0][0]]).focus();
+      return !rules.length;
+    }
+
+    var submit = $("[type=submit]", form), message = $(".form-message", form);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      message.textContent = "";
+      if (!validate()) return;
+      var data = { agree: true, lang: LANG };
+      ["type", "product", "name", "phone", "email", "quantity", "message", "website"].forEach(function (n) { data[n] = form.elements[n].value.trim(); });
+      if (data.type !== "견적 문의") { data.product = ""; data.quantity = ""; }
+      submit.disabled = true;
+      var label = submit.textContent;
+      submit.textContent = T.sending;
+      DStore.submitInquiry(data, file.files[0]).then(function () {
+        var done = $("[data-inquiry-done]");
+        form.hidden = true;
+        done.hidden = false;
+        done.focus();
+      }).catch(function (err) {
+        // 서버 안내문은 한국어이므로 다른 언어에서는 준비된 문안으로 표시
+        message.textContent = LANG === "ko" ? err.message : DStore.mode === "readonly" ? T.notReady : err.status === 429 ? T.tooMany : T.sendError;
+      }).then(function () {
+        submit.disabled = false;
+        submit.textContent = label;
+      });
+    });
+  }
+
+  /* -------------------------------------------------------
+     공지사항 목록 / 상세보기 / 메인페이지 최근 공지
+  ------------------------------------------------------- */
+  function noticeUrl(n) { return T.base + "/notice-view?id=" + encodeURIComponent(n.id); }
+
+  function pageNotice() {
+    var grid = $("[data-notice-grid]");
+    DStore.notices().then(function (rows) {
+      if (!rows.length) { showState(grid, T.noNotices); return; }
+      grid.replaceChildren.apply(grid, rows.map(function (n) {
+        return el("li", { "data-aos": "fade-up" }, el("a", { class: "notice-tile", href: noticeUrl(n) }, [
+          el("span", { class: "notice-tile__title" }, n.title),
+          el("span", { class: "notice-tile__squares", "aria-hidden": "true" }, [0, 1, 2].map(function (i) { return el("i", { style: "--i:" + i }); }))
+        ]));
+      }));
+      refreshAos();
+    }).catch(loadError(grid));
+  }
+
+  function pageNoticeView() {
+    var root = $("[data-notice]");
+    DStore.notice(params.get("id") || "").then(function (n) {
+      if (!n) { showState(root, T.noNotice, { href: T.base + "/notice", text: T.list }); return; }
+      document.title = n.title + " | " + T.notice + " | DPROAD";
+      root.replaceChildren(
+        el("p", { class: "notice-view__label" }, n.label),
+        el("h2", { class: "notice-view__title" }, n.title),
+        n.posted_on ? el("time", { class: "notice-view__date", datetime: n.posted_on }, formatDate(n.posted_on)) : "",
+        richText(el("div", { class: "notice-view__body rich-text" }), n.body),
+        el("div", { class: "notice-view__foot" }, el("a", { class: "btn-outline", href: T.base + "/notice" }, T.list))
+      );
+    }).catch(loadError(root));
+  }
+
+  function homeNotices(list) {
+    DStore.notices(3).then(function (rows) {
+      if (!rows.length) return;
+      list.replaceChildren.apply(list, rows.map(function (n) {
+        return el("li", { class: "notice-card" }, el("a", { class: "notice-card__link", href: noticeUrl(n) }, [
+          el("h3", { class: "notice-card__title" }, n.title),
+          el("p", { class: "notice-card__excerpt" }, n.body.replace(/\*\*/g, "").replace(/\s+/g, " ").slice(0, 160)),
+          n.posted_on ? el("time", { class: "notice-card__date", datetime: n.posted_on }, formatDate(n.posted_on, true)) : null
+        ]));
+      }));
+      refreshAos();
+    }).catch(function (err) { console.error(err); });     // 실패 시 HTML에 있는 기본 공지를 그대로 표시
+  }
+
+  /* -------------------------------------------------------
+     기업 경쟁력 (/competitiveness#production | #goods | #business)
+  ------------------------------------------------------- */
+  function pageCompetitiveness() {
+    $$(".reveal").forEach(function (n) { onView(n.parentElement, function () { n.classList.add("is-in"); }); });
+
+    var tabs = $$(".tabs__button");
+    function select(id, focus) {
+      if (!tabs.some(function (t) { return t.dataset.tab === id; })) id = tabs[0].dataset.tab;
+      tabs.forEach(function (t) {
+        var on = t.dataset.tab === id;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        $("#panel-" + t.dataset.tab).hidden = !on;
+        if (on && focus) t.focus();
+      });
+      refreshAos();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); });
+      t.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (d) { e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length].dataset.tab, true); }
+      });
+    });
+    var fromHash = location.hash.slice(1);
+    select(fromHash);
+    if (tabs.some(function (t) { return t.dataset.tab === fromHash; })) $(".tabs").scrollIntoView();
+
+    [".certs", ".world-map"].forEach(function (s) { onView($(s), function () { $(s).classList.add("is-play"); }, 0.3); });
+    initReel($(".reel"));
+    initCarousel($(".goods-carousel"));
+  }
+
+  // 제작 품목 롤링: 0.6초 정지 + 0.4초 회전 (Figma)
+  function initReel(reel) {
+    var items = $$("span", reel), at = 0;
+    if (reducedMotion) return;
+    var wrap = el("div");
+    wrap.append.apply(wrap, items);
+    wrap.append(items[0].cloneNode(true));
+    reel.append(wrap);
+    loopInView(reel, function () {
+      if (at === items.length) { at = 0; wrap.style.transition = "none"; wrap.style.transform = "none"; void wrap.offsetWidth; }
+      at += 1;
+      wrap.style.transition = "transform 0.4s cubic-bezier(0.45, 1.45, 0.8, 1)";
+      wrap.style.transform = "translateY(" + -at * 43 + "px)";
+    }, function () { return 1000; });
+  }
+
+  // 제품 캐러셀: 1.5초 정지 + 1초 이동 (Figma "시안 B")
+  function initCarousel(box) {
+    var track = $(".goods-carousel__track", box);
+    var base = $$("li", track), count = base.length, at = count;
+    for (var c = 0; c < 2; c++) base.forEach(function (li) { var n = li.cloneNode(true); n.setAttribute("aria-hidden", "true"); track.append(n); });
+    var all = $$("li", track);
+    function place() {
+      track.style.setProperty("--at", at);
+      all.forEach(function (li, i) { li.classList.toggle("is-active", i === at); });
+    }
+    place();
+    if (reducedMotion) return;
+    loopInView(box, function () {
+      if (at === count * 2) { box.classList.remove("is-ready"); at = count; place(); void box.offsetWidth; }
+      box.classList.add("is-ready");
+      at += 1;
+      place();
+    }, function () { return 2500; });
+  }
+
+  /* -------------------------------------------------------
+     기업 소개 (/about)
+  ------------------------------------------------------- */
+  function pageAbout() {
+    var history = $(".history__list");
+    // 연혁: 관리자 페이지에 등록된 내용으로 표시 (불러오지 못하면 HTML에 있는 기본 연혁 유지)
+    DStore.history().then(function (rows) {
+      if (!rows.length) return;
+      history.replaceChildren.apply(history, rows.map(function (h, i) {
+        return el("li", { style: "--i:" + i }, [
+          el("h3", { class: "history__year" }, String(h.year)), el("i", { class: "tl-dot" }), el("i", { class: "tl-line" }),
+          el("ul", { class: "history__items" }, h.items.map(function (text, j) { return el("li", { style: "--j:" + j }, text); }))
+        ]);
+      }));
+      refreshAos();
+    }).catch(function (err) { console.error(err); });
+    onView(history, function () { history.classList.add("is-play"); }, 0.4);
+    var closing = $(".closing");
+    onView(closing, function () { closing.classList.add("is-play"); }, 0.4);
+    var we = $(".we-are");
+    if (!reducedMotion) {
+      var shuffle = makeShuffle(we);
+      onView(we, shuffle, 0.3);
+      we.addEventListener("mouseenter", shuffle);
+    }
+  }
+
+  // WE ARE DPROAD: 0.07초마다 글자가 바뀌며 앞에서부터 하나씩 확정 (Figma S1~S13)
+  function makeShuffle(node) {
+    var letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", chars = [], timer = null;
+    node.setAttribute("aria-label", node.textContent.trim());
+    (function split(parent) {
+      Array.prototype.slice.call(parent.childNodes).forEach(function (n) {
+        if (n.nodeType === 1) { split(n); return; }
+        var frag = document.createDocumentFragment();
+        n.nodeValue.replace(/\s+/g, " ").split("").forEach(function (ch) {
+          if (ch === " ") { frag.append(" "); return; }
+          var s = el("span", { class: "slot-char", "aria-hidden": "true" }, ch);
+          chars.push({ el: s, final: ch });
+          frag.append(s);
+        });
+        parent.replaceChild(frag, n);
+      });
+    })(node);
+    return function () {
+      if (timer) return;
+      var tick = 0;
+      chars.forEach(function (c) { c.el.style.width = c.el.getBoundingClientRect().width + "px"; });
+      timer = window.setInterval(function () {
+        tick += 1;
+        chars.forEach(function (c, i) { c.el.textContent = tick > 3 + i ? c.final : letters.charAt(Math.floor(Math.random() * 26)); });
+        if (tick > 3 + chars.length) {
+          window.clearInterval(timer);
+          timer = null;
+          chars.forEach(function (c) { c.el.style.width = ""; });
+        }
+      }, 70);
+    };
+  }
+
+  var pages = {
+    products: pageProducts, product: pageProduct, inquiry: pageInquiry, notice: pageNotice,
+    "notice-view": pageNoticeView, competitiveness: pageCompetitiveness, about: pageAbout
+  };
+  syncGnb();
+  var page = pages[document.body.dataset.page];
+  if (page) page();
+  var home = $("[data-home-notices]");
+  if (home) homeNotices(home);
+})();

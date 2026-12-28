@@ -1,0 +1,17 @@
+# 비밀 설정
+.env
+.env.*
+
+# 작업용 파일 (홈페이지에서 사용하지 않음)
+/assets/images/original/
+/local-server.ps1
+/map-no-dong-labels.png
+
+# 도구·시스템
+.vercel/
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企業紹介 | DPROAD</title>
+  <meta name="description" content="転写技術を自ら手がけてきた経験をもとに、印刷から縫製まで責任を持つデジタルプリント専門企業、DPROADをご紹介します。">
+  <link rel="canonical" href="https://dproad.com/jp/about">
+  <link rel="alternate" hreflang="ko" href="https://dproad.com/about">
+  <link rel="alternate" hreflang="ja" href="https://dproad.com/jp/about">
+  <link rel="alternate" hreflang="en" href="https://dproad.com/en/about">
+  <link rel="alternate" hreflang="x-default" href="https://dproad.com/about">
+
+  <!-- Fonts (일본어: Pretendard JP) -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-jp-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&display=swap">
+
+  <!-- AOS (스크롤 등장 애니메이션) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+
+  <!-- Styles (한국어 페이지와 공용) -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/animation.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/sub.css">
+</head>
+<body class="sub-page" data-page="about">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- ================= Header ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="/jp.php" aria-label="DPROAD ホーム">DPROAD</a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="メニューを開く" data-label-open="メニューを開く" data-label-close="メニューを閉じる">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <nav class="gnb" id="globalNav" aria-label="メインメニュー">
+        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
+             카테고리 이름과 그 아래 제품은 관리자 페이지에 등록된 내용으로 자동 갱신 (sub.js · syncGnb) -->
+        <ul class="gnb__list">
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/products">全製品</a>
+          </li>
+          <li class="gnb__item" data-gnb-category="towel">
+            <a class="gnb__link" href="/jp/products?category=towel">タオル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=cooling-towel"><span>クーリングタオル</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=sports-towel"><span>スポーツタオル</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=slogan-towel"><span>両面スローガン</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="fashion">
+            <a class="gnb__link" href="/jp/products?category=fashion">ファッション</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=uniform"><span>ユニフォーム</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=sports-goods"><span>スポーツ用品</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="lifestyle">
+            <a class="gnb__link" href="/jp/products?category=lifestyle">ライフスタイル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=mouse-pad"><span>マウスパッド</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=coaster"><span>コースター</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=bath-mat"><span>バスマット</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item" data-gnb-category="leisure">
+            <a class="gnb__link" href="/jp/products?category=leisure">レジャー/トラベル</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/product?id=blanket"><span>ブランケット</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/product?id=picnic-mat"><span>ピクニックマット</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item gnb__item--divided">
+            <a class="gnb__link" href="/jp/transfer-paper">転写紙</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/transfer-paper"><span>転写紙のご紹介</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/inquiry">コミュニティ</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/inquiry"><span>お問い合わせ・お見積り</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/notice"><span>お知らせ</span></a></li>
+            </ul></div>
+          </li>
+          <li class="gnb__item">
+            <a class="gnb__link" href="/jp/about">DPROAD</a>
+            <div class="gnb__sub"><ul class="gnb__sub-list">
+              <li><a class="gnb__sub-link" href="/jp/competitiveness"><span>企業の強み</span></a></li>
+              <li><a class="gnb__sub-link" href="/jp/about"><span>企業紹介</span></a></li>
+            </ul></div>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
+      <div class="lang-switch" data-lang-switch>
+        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="言語選択（現在：日本語）">JP</button>
+        <div class="lang-switch__panel" id="langMenu">
+          <ul class="lang-switch__list">
+            <li><a class="lang-switch__link" href="/about" lang="ko" hreflang="ko">KR</a></li>
+            <li><a class="lang-switch__link is-current" href="/jp/about" lang="ja" hreflang="ja">JP</a></li>
+            <li><a class="lang-switch__link" href="/en/about" lang="en" hreflang="en">EN</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="page-head__category">DPROAD</p>
+      <h1 class="page-head__title">企業紹介</h1>
+    </div>
+    <div class="page-visual">
+      <img src="../assets/images/sub/hero-about.webp" width="1920" height="599" alt="地下鉄駅の壁面に掲出されたDPROADの広告">
+    </div>
+
+    <!-- 사전형 기업 소개 -->
+    <section class="about-word container" data-aos="fade-up">
+      <h2 class="about-word__name">DPROAD <span>[ディピロード]</span></h2>
+      <p class="about-word__meaning">転写技術を自ら手がけてきた経験をもとに、印刷から縫製まで責任を持つデジタルプリント専門企業</p>
+      <ol>
+        <li>信頼を基盤に、お客様とともに成長</li>
+        <li>絶え間ない技術開発と品質重視で、お客様満足を最優先</li>
+        <li>環境にやさしく、快適で、美しく、トレンディなグローバル企業</li>
+      </ol>
+      <p class="about-word__related"><strong>関連語</strong> <a href="/jp/competitiveness">Digital printing(DTP, DDP)</a> <a href="/jp/transfer-paper">Transfer paper</a> <a href="/jp/competitiveness#production">Fabrics for printing</a> <a href="/jp/competitiveness#production">Coating solution</a></p>
+    </section>
+
+    <!-- 연혁: 화면에 들어오면 위에서부터 순차 활성 -->
+    <section class="history" aria-labelledby="historyTitle">
+      <div class="history__watermark" aria-hidden="true"><span>DPROAD</span></div>
+      <h2 class="history__title" id="historyTitle">BRAND HISTORY</h2>
+      <ol class="history__list">
+          <li style="--i:0"><h3 class="history__year">2025</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">デジタルプリント用品（インク、転写紙、転写用生地など）を国内外へ多数供給・輸出</li><li style="--j:1">デジタルプリント完成品のOEM製作</li><li style="--j:2">日本（計20回以上）、香港、中国、ベトナム、オーストラリア、ロシアなど、多くの国の展示会に毎年出展</li></ul></li>
+          <li style="--i:1"><h3 class="history__year">2020</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">国の支援事業（スマートファクトリー、輸出バウチャーなど）を実施</li></ul></li>
+          <li style="--i:2"><h3 class="history__year">2019</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">国の支援事業（輸出バウチャーなど）を実施</li></ul></li>
+          <li style="--i:3"><h3 class="history__year">2018</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">国の支援事業（輸出バウチャーなど）を実施</li></ul></li>
+          <li style="--i:4"><h3 class="history__year">2017</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">技術革新型INNOBIZ中小企業認証</li><li style="--j:1">工程改善技術開発事業</li></ul></li>
+          <li style="--i:5"><h3 class="history__year">2015</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">原産地管理優秀企業に認定</li></ul></li>
+          <li style="--i:6"><h3 class="history__year">2014</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">転写用生地、印刷物、転写紙などを日本、ヨーロッパ、東南アジアなどへ輸出</li><li style="--j:1">特許（熱転写コーティング液組成物およびこれを用いた綿織物の昇華転写）</li><li style="--j:2">輸出有望中小企業に指定</li><li style="--j:3">ベンチャー企業認証</li><li style="--j:4">ISO9001認証</li><li style="--j:5">研究開発専任部署を設立</li><li style="--j:6">東南アジア貿易使節団（ベトナム、シンガポール、インドネシア）</li></ul></li>
+          <li style="--i:7"><h3 class="history__year">2013</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">特許登録（デジタルフォトプリンター用タオル織物の製造方法）</li><li style="--j:1">株式会社DPROADを法人設立</li><li style="--j:2">特許（高速乾燥昇華熱転写紙 10-1354838）</li></ul></li>
+          <li style="--i:8"><h3 class="history__year">2012</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">商標登録（織物、タオルなど）</li></ul></li>
+          <li style="--i:9"><h3 class="history__year">2011</h3><i class="tl-dot"></i><i class="tl-line"></i><ul class="history__items"><li style="--j:0">DPROAD設立</li><li style="--j:1">日本へプロモーション用品を輸出</li></ul></li>
+      </ol>
+    </section>
+
+    <!-- 브랜드 메시지 -->
+    <section class="container">
+      <ul class="brand-works">
+        <li data-aos="fade-up"><div><img src="../assets/images/core-technology.webp" width="1000" height="750" alt="デジタルプリントのスカーフ" loading="lazy"></div><p>デジタルプリントから完成品まで、<br>製品に合った製作方法を設計する</p></li>
+        <li data-aos="fade-up"><div><img src="../assets/images/core-solutions.webp" width="1000" height="750" alt="ピクセルアートがプリントされたマウスパッド" loading="lazy"></div><p>素材の特性を理解し、<br>製品に合ったプリントを実現する</p></li>
+        <li data-aos="fade-up"><div><img src="../assets/images/core-oem.webp" width="1000" height="914" alt="スポーツユニフォーム" loading="lazy"></div><p>プリントの精密さを、<br>完成品の品質へつなげる</p></li>
+      </ul>
+    </section>
+    <h2 class="we-are">WE ARE <em>DPROAD</em></h2>
+
+    <!-- 마무리 문장: 글자가 왼쪽부터 순서대로 채워짐 -->
+    <section class="closing container">
+      <p><span style="--t:1.26s;--d:0s">研究開発で培った技術と生産力の上に、</span><br><span style="--t:1.6s;--d:1.31s">国内外のグッズ市場で、より広く、より確かな明日をプリントします。</span></p>
+      <p><span style="--t:1.38s;--d:2.96s">転写紙とインクから始まったDPROADの技術は、</span><br><span style="--t:1.6s;--d:4.39s">今日もより多くの人々の日常のグッズへとつながっています。</span></p>
+      <i class="closing__mark" aria-hidden="true"></i>
+    </section>
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p class="footer-slogan" data-slogan-slot>
+        <span class="sr-only">Making Every Print Better for You.</span>
+        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
+        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
+        <span class="footer-slogan__line" aria-hidden="true">
+          <span class="footer-slogan__highlight">
+            Better for You.
+            <img class="footer-slogan__dot footer-slogan__dot--start" src="../assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
+            <img class="footer-slogan__dot footer-slogan__dot--end" src="../assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
+          </span>
+        </span>
+      </p>
+
+      <div class="footer-info">
+        <address class="footer-info__address">
+          <strong class="footer-info__brand">DPROAD</strong>
+          CEO : HYUN SUK JUNG<br>
+          ADDRESS : 大韓民国 大邱広域市 北区 3工団路 173 2階 DPROAD<br>
+          TEL : <a href="tel:+82-53-294-2775">+82-53-294-2775</a><br>
+          FAX : +82-53-294-2776<br>
+          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
+        </address>
+        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/animation.js" defer></script>
+  <script src="../js/config.js" defer></script>
+  <script src="../js/seed.js" defer></script>
+  <script src="../js/seed-i18n.js" defer></script>
+  <script src="../js/store.js" defer></script>
+  <script src="../js/i18n.js" defer></script>
+  <script src="../js/sub.js" defer></script>
+</body>
+</html>
