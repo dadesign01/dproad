@@ -99,10 +99,12 @@
 /* ---------------------------------------------------------
    4) 라인 버튼 Hover — 흰색 배경이 왼쪽 → 오른쪽으로 게이지처럼 채워짐
    --------------------------------------------------------- */
-.btn-line {
+.btn-line,
+.quick__button {
   transition: color 0.4s var(--ease-figma-out);
 }
-.btn-line::before {
+.btn-line::before,
+.quick__button::before {
   transition: transform 0.4s var(--ease-figma-out);
 }
 

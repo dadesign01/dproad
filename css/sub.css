@@ -27,8 +27,9 @@
 .sub-page main { overflow-x: clip; }
 
 /* ---------- 공통: 페이지 머리 (메뉴명 + 상단 이미지) ---------- */
+/* 모든 서브페이지가 같은 높이에서 시작 */
 .page-head {
-  padding: calc(var(--header-height) + clamp(1.25rem, 2.1vw, 2.5rem)) var(--gutter) clamp(1.5rem, 2.76vw, 3.3125rem);
+  padding: calc(var(--header-height) + clamp(1.5rem, 3.7vw, 4.4375rem) + var(--fs-title) * 0.1 + 30px) var(--gutter) clamp(1.5rem, 2.76vw, 3.3125rem);
   text-align: center;
 }
 .page-head__category {
@@ -49,7 +50,8 @@
   line-height: 1.2;
   white-space: pre-line;
 }
-.page-head--product { padding-top: calc(var(--header-height) + clamp(1.5rem, 3.7vw, 4.4375rem)); padding-bottom: clamp(1.25rem, 2.6vw, 3.125rem); }
+.page-head__title:first-child { margin-top: 0; }
+.page-head--product { padding-bottom: clamp(1.25rem, 2.6vw, 3.125rem); }
 
 .page-visual {
   position: relative;
