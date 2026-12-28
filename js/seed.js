@@ -118,7 +118,7 @@
       product("slogan-towel", "towel", "양면 슬로건", [cover("sub/slogan-towel.webp")], 3, sample("양면 슬로건")),
       product("uniform", "fashion", "유니폼", [{ src: IMG + "core-oem.webp", fit: "contain", bg: "#003692" }], 1, sample("유니폼")),
       product("sports-goods", "fashion", "스포츠 용품", [], 2, sample("스포츠 용품")),
-      product("mouse-pad", "lifestyle", "마우스패드", [{ src: IMG + "core-solutions.webp", fit: "contain", bg: "" }], 1, sample("마우스패드")),
+      product("mouse-pad", "lifestyle", "마우스패드", [{ src: IMG + "core-solutions.webp", fit: "contain", bg: "#ffafe7" }], 1, sample("마우스패드")),
       product("coaster", "lifestyle", "코스터", [cover("product-tea-coaster.webp")], 2, sample("코스터")),
       product("bath-mat", "lifestyle", "발매트", [cover("product-bath-mat-rug.webp")], 3, sample("발매트")),
       product("blanket", "leisure", "담요", [cover("product-blanket.webp")], 1, sample("담요")),
