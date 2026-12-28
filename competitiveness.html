@@ -26,92 +26,8 @@
   <link rel="stylesheet" href="css/sub.css">
 </head>
 <body class="sub-page" data-page="competitiveness">
-  <a class="skip-link" href="#main">본문 바로가기</a>
-
-  <!-- ================= Header (공통) ================= -->
-  <header class="site-header" id="siteHeader">
-    <div class="site-header__inner">
-      <a class="site-header__logo" href="/" aria-label="DPROAD 홈">DPROAD</a>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="globalNav" aria-label="메뉴 열기">
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-        <span class="menu-toggle__bar"></span>
-      </button>
-
-      <nav class="gnb" id="globalNav" aria-label="주 메뉴">
-        <!-- 전체 제품 · 카테고리 | 회사 메뉴 (Figma GNB3)
-             카테고리 아래에는 제품 종류를 표시 → 누르면 종류별 썸네일 목록 (seed.js 의 types 로 갱신, sub.js · syncGnb) -->
-        <ul class="gnb__list">
-          <li class="gnb__item">
-            <a class="gnb__link" href="/products">전체 제품</a>
-          </li>
-          <li class="gnb__item" data-gnb-category="towel">
-            <a class="gnb__link" href="/products?category=towel">타올</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/products?type=cooling-towel"><span>쿨링 타올</span></a></li>
-              <li><a class="gnb__sub-link" href="/products?type=sports-towel"><span>스포츠 타올</span></a></li>
-              <li><a class="gnb__sub-link" href="/products?type=slogan-towel"><span>양면 슬로건</span></a></li>
-            </ul></div>
-          </li>
-          <li class="gnb__item" data-gnb-category="fashion">
-            <a class="gnb__link" href="/products?category=fashion">패션</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/products?type=uniform"><span>유니폼</span></a></li>
-              <li><a class="gnb__sub-link" href="/products?type=sports-goods"><span>스포츠 용품</span></a></li>
-            </ul></div>
-          </li>
-          <li class="gnb__item" data-gnb-category="lifestyle">
-            <a class="gnb__link" href="/products?category=lifestyle">라이프스타일</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/products?type=mouse-pad"><span>마우스패드</span></a></li>
-              <li><a class="gnb__sub-link" href="/products?type=coaster"><span>코스터</span></a></li>
-              <li><a class="gnb__sub-link" href="/products?type=bath-mat"><span>발매트</span></a></li>
-            </ul></div>
-          </li>
-          <li class="gnb__item" data-gnb-category="leisure">
-            <a class="gnb__link" href="/products?category=leisure">여가/트래블</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/products?type=blanket"><span>담요</span></a></li>
-              <li><a class="gnb__sub-link" href="/products?type=picnic-mat"><span>피크닉매트</span></a></li>
-            </ul></div>
-          </li>
-          <li class="gnb__item gnb__item--divided">
-            <a class="gnb__link" href="/transfer-paper">전사지</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/transfer-paper"><span>전사지 소개</span></a></li>
-            </ul></div>
-          </li>
-          <li class="gnb__item">
-            <a class="gnb__link" href="/inquiry">커뮤니티</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/inquiry"><span>문의 및 견적</span></a></li>
-              <li><a class="gnb__sub-link" href="/notice"><span>공지사항</span></a></li>
-            </ul></div>
-          </li>
-          <li class="gnb__item">
-            <a class="gnb__link" href="/about">DPROAD</a>
-            <div class="gnb__sub"><ul class="gnb__sub-list">
-              <li><a class="gnb__sub-link" href="/competitiveness"><span>기업 경쟁력</span></a></li>
-              <li><a class="gnb__sub-link" href="/about"><span>기업 소개</span></a></li>
-            </ul></div>
-          </li>
-        </ul>
-      </nav>
-
-      <!-- 언어 선택 드롭다운 (한국어: / · 일본어: /jp.php · 영어: /en) -->
-      <div class="lang-switch" data-lang-switch>
-        <button class="lang-switch__current" type="button" aria-expanded="false" aria-controls="langMenu" aria-label="언어 선택 (현재: 한국어)">KR</button>
-        <div class="lang-switch__panel" id="langMenu">
-          <ul class="lang-switch__list">
-            <li><a class="lang-switch__link is-current" href="/competitiveness" lang="ko" hreflang="ko" aria-current="page">KR</a></li>
-            <li><a class="lang-switch__link" href="/jp/competitiveness" lang="ja" hreflang="ja">JP</a></li>
-            <li><a class="lang-switch__link" href="/en/competitiveness" lang="en" hreflang="en">EN</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </header>
+  <!-- 공용 헤더 (수정: js/layout.js) -->
+  <script src="js/layout.js"></script>
 
   <main id="main">
     <div class="page-head">
@@ -281,44 +197,8 @@
     </section>
   </main>
 
-  <!-- ================= Footer (공통) ================= -->
-  <footer class="site-footer">
-    <div class="site-footer__inner">
-      <!-- 알파벳 슬롯 + 형광펜 애니메이션 (animation.js · initSloganSlot) -->
-      <p class="footer-slogan" data-slogan-slot>
-        <span class="sr-only">Making Every Print Better for You.</span>
-        <span class="footer-slogan__line footer-slogan__line--muted" aria-hidden="true">Making</span>
-        <span class="footer-slogan__line footer-slogan__line--point" aria-hidden="true">Every Print</span>
-        <span class="footer-slogan__line" aria-hidden="true">
-          <span class="footer-slogan__highlight">
-            Better for You.
-            <img class="footer-slogan__dot footer-slogan__dot--start" src="assets/icons/highlight-dot-start.svg" width="10" height="10" alt="">
-            <img class="footer-slogan__dot footer-slogan__dot--end" src="assets/icons/highlight-dot-end.svg" width="10" height="10" alt="">
-          </span>
-        </span>
-      </p>
-
-      <div class="footer-info">
-        <address class="footer-info__address">
-          <strong class="footer-info__brand">DPROAD</strong>
-          CEO : 정현숙 HYUN SUK JUNG<br>
-          ADDRESS : 대구광역시 북구 3공단로 173. 2층 디피로드<br>
-          TEL : <a href="tel:053-294-2775">053-294-2775</a><br>
-          FAX : 053-294-2776<br>
-          E-MAIL : <a href="mailto:dproad@dproad.com">dproad@dproad.com</a>
-        </address>
-        <p class="footer-info__copyright">© 2026DPROAD. All Rights Reserved.</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 우측 하단 고정 버튼: 문의하기 / TOP (main.js) -->
-  <aside class="quick" aria-label="빠른 메뉴">
-    <a class="quick__button quick__button--inquiry" href="/inquiry" aria-label="문의하기" title="문의하기">
-      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 3C6.8 3 2.6 6.5 2.6 10.9c0 2.5 1.4 4.7 3.5 6.1L5.4 21l4.3-2.5c.7.1 1.5.2 2.3.2 5.2 0 9.4-3.5 9.4-7.8S17.2 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="10.9" r="1.2"/><circle cx="12" cy="10.9" r="1.2"/><circle cx="16" cy="10.9" r="1.2"/></svg>
-    </a>
-    <button class="quick__button quick__button--top" type="button" aria-label="맨 위로 이동" data-scroll-top><span aria-hidden="true">↑<br>TOP</span></button>
-  </aside>
+  <!-- 공용 푸터 + 우측 하단 버튼 (수정: js/layout.js) -->
+  <script>DPROAD_LAYOUT.footer();</script>
 
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
   <script src="js/main.js" defer></script>
