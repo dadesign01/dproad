@@ -7,7 +7,7 @@
    - 비워두면: localhost 에서는 "로컬 미리보기 모드"(이 브라우저에만 저장)로 동작합니다.
    ========================================================= */
 window.DPROAD_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://sosrglhiepiwxurupeqb.supabase.co",
+  supabaseAnonKey: "sb_publishable_wFJznGkv7xbegGMNGiVVnQ_E62FH2ly",
   adminDomain: "dproad.com"      // 관리자 아이디 뒤에 붙는 주소: dproad_admin → dproad_admin@dproad.com
 };
