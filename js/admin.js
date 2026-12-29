@@ -1,6 +1,6 @@
 /* =========================================================
    DPROAD — admin.js (관리자 페이지)
-   #dashboard 대시보드 · #boards 게시판 · #inquiries 문의 · #products 제품 · #notices 공지 · #history 연혁 · #categories 카테고리 문구
+   #dashboard 대시보드 · #boards 게시판 · #inquiries 문의 · #products 제품 · #notices 공지 · #history 연혁 · #categories 카테고리 문구 · #settings 설정
    ========================================================= */
 (function () {
   "use strict";
@@ -202,7 +202,7 @@
   }
 
   function inquiryDetail(q) {
-    var info = [["접수일", dateTime(q.created_at)], ["작성 언어", LANGS[q.lang || "ko"]], ["문의 유형", q.type], ["희망 제작 제품", q.product], ["제작수량", q.quantity], ["성함", q.name], ["연락처", q.phone], ["이메일", q.email], ["문의내용", q.message]].filter(function (r) { return r[1]; });
+    var info = [["접수일", dateTime(q.created_at)], ["작성 언어", LANGS[q.lang || "ko"]], ["문의 유형", q.type], ["희망 제작 제품", q.product], ["제작수량", q.quantity], ["성함", q.name], ["연락처", q.phone], ["이메일", q.email], ["문의내용", q.message], ["메일 알림", q.notified_at ? dateTime(q.notified_at) + " 발송 완료" : q.mail_error ? "발송 실패: " + q.mail_error : ""]].filter(function (r) { return r[1]; });
     var dl = el("dl", { class: "info" });
     info.forEach(function (r) { dl.append(el("dt", {}, r[0]), el("dd", {}, r[1])); });
     if (q.attachment_path) {
@@ -245,7 +245,7 @@
     show(
       pageTop(q.name + "님의 문의", [button("목록", function () { location.hash = "inquiries"; }), q.email ? button("답장", function () { form.hidden = false; form.scrollIntoView({ block: "center" }); body.focus(); }, "btn--main") : null]),
       q.email ? null : el("p", { class: "banner" }, "이메일이 없는 문의라 답장 메일을 보낼 수 없습니다. 전화로 답변한 뒤 처리 상태를 바꿔주세요."),
-      q.mail_error ? el("p", { class: "banner" }, "이 문의는 저장됐지만 알림 메일은 발송되지 않았습니다. 메일 발송 설정을 확인해주세요.") : null,
+      q.mail_error ? el("p", { class: "banner" }, "이 문의는 저장됐지만 알림 메일은 발송되지 않았습니다. 아래 메일 알림 항목에서 이유를 확인해주세요.") : null,
       el("section", { class: "card" }, [el("h2", {}, "문의 정보"), dl, el("div", { class: "grid" }, field("처리 상태", status))]),
       replies.length ? el("section", { class: "card" }, [el("h2", {}, "보낸 답장")].concat(replies.map(function (r) {
         return el("div", { class: "reply" }, [el("b", {}, r.subject), el("span", {}, dateTime(r.created_at) + " · " + r.sent_to), el("p", {}, r.body)]);
@@ -721,9 +721,42 @@
   }
 
   /* -------------------------------------------------------
+     설정 (문의 알림 메일)
+  ------------------------------------------------------- */
+  function viewSettings() {
+    return api.setting("inquiry_email").then(function (value) {
+      var data = { email: value };
+      var error = el("p", { class: "error", role: "alert" });
+      var submit = el("button", { type: "submit", class: "btn btn--main" }, "저장");
+      function save() {
+        var list = data.email.split(/[,;\s]+/).filter(Boolean);
+        var bad = list.find(function (m) { return !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(m); });
+        if (bad) throw new Error("이메일 주소를 확인해주세요: " + bad);
+        return api.saveSetting("inquiry_email", list.join(", ")).then(function () { return list; });
+      }
+      show(pageTop("설정"), el("form", { class: "card", novalidate: true, onsubmit: function (e) {
+        e.preventDefault();
+        run(submit, error, function () { return Promise.resolve(save()).then(function (list) { toast(list.length ? "저장했습니다." : "저장했습니다. 받는 이메일이 없어 알림 메일은 발송되지 않습니다."); }); });
+      } }, [
+        el("h2", {}, "문의 알림 메일"), el("p", {}, "홈페이지에 문의가 접수되면 아래 주소로 문의 내용과 첨부파일을 보냅니다."),
+        el("div", { class: "grid" }, field("받는 이메일", bind(data, "email", { maxlength: 500, placeholder: "예: dproad@dproad.com", inputmode: "email" }), "여러 명이면 쉼표(,)로 구분", true)),
+        el("div", { class: "add-row" }, [submit, button("저장하고 테스트 메일 보내기", function (e) {
+          run(e.target, error, function () {
+            return Promise.resolve(save()).then(function (list) {
+              if (!list.length) throw new Error("받는 이메일을 입력해주세요.");
+              toast("테스트 메일을 보내는 중입니다...");
+              return api.testMail().then(function () { toast(list.join(", ") + " 으로 테스트 메일을 보냈습니다."); });
+            });
+          });
+        }), error])
+      ]));
+    });
+  }
+
+  /* -------------------------------------------------------
      화면 전환 · 로그인
   ------------------------------------------------------- */
-  var views = { dashboard: viewDashboard, boards: viewBoards, inquiries: viewInquiries, products: viewProducts, notices: viewNotices, history: viewHistory, categories: viewCategories };
+  var views = { dashboard: viewDashboard, boards: viewBoards, inquiries: viewInquiries, products: viewProducts, notices: viewNotices, history: viewHistory, categories: viewCategories, settings: viewSettings };
   function route() {
     var parts = location.hash.slice(1).split("/");
     var name = views[parts[0]] ? parts[0] : "dashboard";

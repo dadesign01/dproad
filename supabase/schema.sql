@@ -126,6 +126,15 @@ alter table public.products add column if not exists i18n jsonb not null default
 alter table public.notices add column if not exists i18n jsonb not null default '{}';
 alter table public.inquiries add column if not exists lang text not null default 'ko' check (lang in ('ko', 'ja', 'en'));  -- 문의가 작성된 언어
 
+alter table public.inquiries add column if not exists notified_at timestamptz;      -- 알림 메일을 보낸 시각
+
+-- ---------- 설정 ----------
+-- inquiry_email : 문의 알림을 받을 이메일 (관리자 페이지 → 설정, 쉼표로 여러 명)
+create table if not exists public.site_settings (
+  key text primary key,
+  value text not null default ''
+);
+
 -- 도배 방지용 접수 기록 (IP는 해시로만 저장)
 create table if not exists public.inquiry_hits (
   id bigint generated always as identity primary key,
@@ -144,13 +153,14 @@ alter table public.boards enable row level security;
 alter table public.posts enable row level security;
 alter table public.inquiries enable row level security;
 alter table public.inquiry_replies enable row level security;
+alter table public.site_settings enable row level security;       -- 관리자만
 alter table public.inquiry_hits enable row level security;        -- 서버 함수만 사용
 
-revoke all on public.admins, public.inquiries, public.inquiry_replies, public.inquiry_hits from anon;
+revoke all on public.site_settings, public.admins, public.inquiries, public.inquiry_replies, public.inquiry_hits from anon;
 revoke all on public.admins, public.inquiry_hits from authenticated;
 grant select on public.product_categories, public.products, public.notices, public.history, public.boards, public.posts to anon;
 grant select, insert, update, delete on public.product_categories, public.products, public.notices, public.history, public.boards, public.posts to authenticated;
-grant select, insert, update, delete on public.inquiries to authenticated;
+grant select, insert, update, delete on public.inquiries, public.site_settings to authenticated;
 grant select on public.inquiry_replies to authenticated;
 grant all on all tables in schema public to service_role;
 grant usage on all sequences in schema public to service_role;
@@ -187,6 +197,9 @@ create policy "누구나 공개 게시글 조회" on public.posts for select to 
 drop policy if exists "관리자 게시글 관리" on public.posts;
 create policy "관리자 게시글 관리" on public.posts for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 
+drop policy if exists "관리자 설정 관리" on public.site_settings;
+create policy "관리자 설정 관리" on public.site_settings for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
 -- 문의는 관리자만 조회·직접 등록. 홈페이지 접수는 서버 함수(service_role)로만 가능
 drop policy if exists "관리자 문의 등록" on public.inquiries;
 create policy "관리자 문의 등록" on public.inquiries for insert to authenticated with check ((select public.is_admin()));
@@ -222,6 +235,9 @@ create policy "관리자 첨부파일 조회" on storage.objects for select to a
 insert into public.admins (user_id)
 select id from auth.users where email = 'dproad_admin@dproad.com'
 on conflict do nothing;
+
+-- 새 테이블·항목을 API 에 바로 반영
+notify pgrst, 'reload schema';
 
 -- 결과가 1 이면 관리자 등록 완료, 0 이면 계정을 만든 뒤 이 파일을 다시 실행하세요.
 select count(*) as admin_count from public.admins;

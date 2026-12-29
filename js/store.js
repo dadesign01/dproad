@@ -363,6 +363,13 @@
         return BASE + "/storage/v1" + (d.signedURL || d.signedUrl) + "&download=" + encodeURIComponent(q.attachment_name || "");
       });
     },
+    // 설정 (문의 알림을 받을 이메일 등)
+    setting: function (key) {
+      return (remote ? rest("site_settings?key=" + eq(key), null, true) : localList("settings").then(function (rows) { return rows.filter(function (r) { return r.key === key; }); }))
+        .then(function (rows) { return rows[0] ? rows[0].value : ""; });
+    },
+    saveSetting: function (key, value) { return remote ? upsert("site_settings", { key: key, value: value }, "key") : localSave("settings", { key: key, value: value }, "key"); },
+    testMail: function () { return remote ? token().then(function (t) { return apiPost("/api/mail-test", {}, t); }) : fail("데이터베이스 연결 후 보낼 수 있습니다."); },
     // 답장: 실서버에서는 /api/reply 가 메일 발송 후 기록. 로컬에서는 기록만 남김(메일 발송 없음)
     sendReply: function (inquiry, subject, body) {
       if (remote) return token().then(function (t) { return apiPost("/api/reply", { inquiry_id: inquiry.id, subject: subject, body: body }, t); });

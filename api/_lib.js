@@ -3,12 +3,16 @@
    Vercel 환경변수 (Settings → Environment Variables)
      SUPABASE_URL               Supabase 프로젝트 URL
      SUPABASE_SERVICE_ROLE_KEY  service_role(secret) 키 — 절대 공개 금지
-     RESEND_API_KEY             Resend API 키 (메일 발송)
-     MAIL_FROM                  발신 주소  예) 디피로드 <noreply@dproad.com>  ※ Resend 에서 인증한 도메인
-     INQUIRY_TO                 문의 알림을 받을 주소  예) dproad@dproad.com
+     SMTP_HOST                  메일 서버  예) smtp.gmail.com · smtp.naver.com · smtp.worksmobile.com · smtps.hiworks.com
+     SMTP_PORT                  465 (선택, 기본 465)
+     SMTP_USER                  보내는 메일 주소
+     SMTP_PASS                  그 계정의 앱 비밀번호 — 절대 공개 금지
+     MAIL_FROM                  보내는 사람 표시 (선택)  예) 디피로드 <보내는주소>
+   문의 알림을 받을 주소는 관리자 페이지 → 설정에서 바꿉니다.
    ========================================================= */
 "use strict";
 const crypto = require("crypto");
+const nodemailer = require("nodemailer");
 
 const env = (key) => {
   const value = (process.env[key] || "").trim();
@@ -32,13 +36,54 @@ async function supabase(path, { method = "GET", body, headers = {}, token } = {}
   return text ? JSON.parse(text) : null;
 }
 
-async function sendMail({ to, replyTo, subject, html, text }) {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: "Bearer " + env("RESEND_API_KEY"), "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env("MAIL_FROM"), to: [to], reply_to: replyTo, subject: oneLine(subject).slice(0, 200), html, text })
+/** 회사 메일 계정(SMTP)으로 발송. attachments: [{ filename, content }] */
+async function sendMail({ to, replyTo, subject, html, text, attachments }) {
+  const user = env("SMTP_USER");
+  const port = Number(process.env.SMTP_PORT || 465);
+  const transporter = nodemailer.createTransport({
+    host: env("SMTP_HOST"), port, secure: port === 465, requireTLS: port !== 465,
+    auth: { user, pass: env("SMTP_PASS") },
+    connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 30000
   });
-  if (!res.ok) throw Object.assign(new Error("mail " + res.status), { detail: (await res.text()).slice(0, 500) });
+  try {
+    await transporter.sendMail({
+      from: (process.env.MAIL_FROM || "").trim() || { name: "디피로드 홈페이지", address: user },
+      to, replyTo, subject: oneLine(subject).slice(0, 200), html, text, attachments
+    });
+  } finally {
+    transporter.close();
+  }
+}
+
+/** 관리자 화면에 보여줄 발송 실패 이유 */
+const mailReason = (err) =>
+  err.expose ? err.message
+    : err.status === 503 ? "메일 계정 설정이 없습니다. (Vercel 환경변수 SMTP_HOST · SMTP_USER · SMTP_PASS)"
+    : err.code === "EAUTH" ? "메일 계정 로그인에 실패했습니다. 메일 주소와 앱 비밀번호를 확인해주세요."
+    : ["ECONNECTION", "ETIMEDOUT", "ESOCKET", "EDNS", "ENOTFOUND"].includes(err.code) ? "메일 서버에 연결하지 못했습니다. SMTP_HOST 와 SMTP_PORT 를 확인해주세요."
+    : "메일 발송에 실패했습니다. " + oneLine(err.message).slice(0, 200);
+
+/** 문의 알림을 받을 주소 (관리자 페이지 → 설정, 쉼표로 여러 명) */
+async function inquiryRecipients() {
+  const rows = await supabase("/rest/v1/site_settings?select=value&key=eq.inquiry_email");
+  const list = String((rows[0] && rows[0].value) || "").split(/[,;\s]+/).filter(isEmail);
+  if (!list.length) throw httpError(400, "받는 이메일이 없습니다. 관리자 페이지 → 설정에서 입력해주세요.");
+  return list;
+}
+
+/** 로그인한 관리자인지 확인 */
+async function requireAdmin(req) {
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  if (!token) throw httpError(401, "로그인이 필요합니다.");
+  let user;
+  try {
+    user = await supabase("/auth/v1/user", { token });
+  } catch (err) {
+    throw httpError(401, "로그인이 만료되었습니다. 다시 로그인해주세요.");
+  }
+  const rows = await supabase("/rest/v1/admins?select=user_id&user_id=eq." + encodeURIComponent(user.id));
+  if (!rows.length) throw httpError(403, "관리자 권한이 없습니다.");
+  return user;
 }
 
 const oneLine = (v) => String(v || "").replace(/[\r\n\t]+/g, " ").trim();
@@ -72,4 +117,4 @@ const post = (handler) => async (req, res) => {
   }
 };
 
-module.exports = { env, httpError, supabase, sendMail, oneLine, escapeHtml, isEmail, signPath, rateLimit, post };
+module.exports = { env, httpError, supabase, sendMail, mailReason, inquiryRecipients, requireAdmin, oneLine, escapeHtml, isEmail, signPath, rateLimit, post };
