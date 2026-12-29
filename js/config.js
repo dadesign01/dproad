@@ -8,5 +8,6 @@
    ========================================================= */
 window.DPROAD_CONFIG = {
   supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseAnonKey: "",
+  adminDomain: "dproad.com"      // 관리자 아이디 뒤에 붙는 주소: dproad_admin → dproad_admin@dproad.com
 };

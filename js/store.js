@@ -69,7 +69,7 @@
       return rows.map(function (r) {
         if (r.i18n || !seed[name]) return r;
         var s = seed[name].find(function (x) { return r.key ? x.key === r.key : x.id === r.id; });
-        return Object.assign({ i18n: s ? clone(s.i18n) : {} }, r);
+        return Object.assign({ i18n: s && s.i18n ? clone(s.i18n) : {} }, r);
       });
     });
   }
@@ -221,6 +221,24 @@
       });
     },
 
+    // 게시판 (관리자 페이지에서 추가한 것만. 공지사항·문의는 별도)
+    boards: function (includeHidden) {
+      if (remote) return rest("boards?order=sort" + (includeHidden ? "" : "&published=eq.true"), null, includeHidden).then(localizeAll);
+      return localList("boards").then(function (rows) { return rows.filter(function (b) { return includeHidden || b.published; }).sort(bySort).map(localize); });
+    },
+    // 상단 고정 글 먼저, 그다음 최신순
+    posts: function (board, includeHidden) {
+      if (remote) return rest("posts?order=pinned.desc,created_at.desc" + (board ? "&board=" + eq(board) : "") + (includeHidden ? "" : "&published=eq.true"), null, includeHidden).then(localizeAll);
+      return localList("posts").then(function (rows) {
+        return rows.filter(function (p) { return (!board || p.board === board) && (includeHidden || p.published); })
+          .sort(function (a, b) { return a.pinned !== b.pinned ? (a.pinned ? -1 : 1) : (a.created_at < b.created_at ? 1 : -1); }).map(localize);
+      });
+    },
+    post: function (board, id) {
+      if (remote) return rest("posts?published=eq.true&board=" + eq(board) + "&id=" + eq(id)).then(function (r) { return localize(r[0]) || null; });
+      return DStore.posts(board).then(function (rows) { return rows.find(function (p) { return p.id === id; }) || null; });
+    },
+
     /* 문의 접수: 첨부파일은 서명 URL로 저장소에 직접 업로드한 뒤 본문을 접수 */
     submitInquiry: function (data, file) {
       if (mode === "readonly") return fail("온라인 접수 준비 중입니다. 053-294-2775 또는 dproad@dproad.com 으로 문의해주세요.");
@@ -261,8 +279,12 @@
         throw new Error("관리자로 등록되지 않은 계정입니다.");
       });
     },
-    login: function (email, password) {
-      return authCall("password", { email: email, password: password }).then(function () { return DStore.admin.check(); });
+    // 아이디만 입력하면 뒤에 config.js 의 adminDomain 을 붙여 로그인
+    login: function (id, password) {
+      if (!remote) return fail("데이터베이스 연결 후 로그인할 수 있습니다.");
+      return authCall("password", { email: id.indexOf("@") > -1 ? id : id + "@" + cfg.adminDomain, password: password }).then(null, function (err) {
+        throw err.status === 400 ? new Error("아이디 또는 비밀번호가 맞지 않습니다.") : err.status === 429 ? new Error("로그인 시도가 많습니다. 잠시 후 다시 시도해주세요.") : err;
+      }).then(function () { return DStore.admin.check(); });
     },
     logout: function () {
       var s = getSession();
@@ -298,6 +320,14 @@
       if (remote) return rest("inquiries", { method: "POST", headers: { Prefer: "return=minimal" }, body: row }, true).then(function () { return row; });
       return localSave("inquiries", Object.assign({ attachment_name: "", attachment_path: "", replies: [] }, row));
     },
+    saveBoard: function (row) { return remote ? upsert("boards", row) : localSave("boards", row); },
+    deleteBoard: function (id) {      // 게시글도 함께 삭제
+      if (remote) return rest("boards?id=" + eq(id), { method: "DELETE" }, true);
+      return localList("posts").then(function (rows) { return kv("put", "posts", rows.filter(function (p) { return p.board !== id; })); })
+        .then(function () { return localRemove("boards", id); });
+    },
+    savePost: function (row) { return remote ? upsert("posts", row) : localSave("posts", row); },
+    deletePost: function (id) { return remote ? rest("posts?id=" + eq(id), { method: "DELETE" }, true) : localRemove("posts", id); },
     deleteInquiry: function (id) { return remote ? rest("inquiries?id=" + eq(id), { method: "DELETE" }, true) : localRemove("inquiries", id); },
     inquiries: function () {
       if (remote) return rest("inquiries?select=*,replies:inquiry_replies(*)&order=created_at.desc", null, true);
@@ -329,7 +359,7 @@
     // Supabase 연결 직후 비어 있는 DB에 초기 데이터 등록 (names 를 주면 그 항목만)
     importSeed: function (names) {
       return (names || ["categories", "products", "notices", "history"]).reduce(function (chain, name) {
-        return chain.then(function () { return upsert(name === "categories" ? "product_categories" : name, clone(seed[name]), name === "categories" ? "key" : "id"); });
+        return chain.then(function () { return upsert(name === "categories" ? "product_categories" : name, clone(seed[name]).map(function (row) { delete row.sampleNo; return row; }), name === "categories" ? "key" : "id"); });
       }, Promise.resolve());
     }
   };

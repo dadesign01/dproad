@@ -98,6 +98,21 @@
     }).catch(function (err) { console.error(err); });
   }
 
+  // 관리자가 추가한 게시판을 커뮤니티 메뉴의 공지사항 아래에 붙임
+  function syncBoards() {
+    DStore.boards().then(function (boards) {
+      if (!boards.length) return;
+      $$(".gnb__sub-link").forEach(function (link) {
+        if (link.getAttribute("href") !== T.base + "/notice") return;
+        Element.prototype.append.apply(link.closest("ul"), boards.map(function (b) {
+          return el("li", {}, el("a", { class: "gnb__sub-link", href: boardUrl(b.id) }, el("span", {}, b.name)));
+        }));
+      });
+      window.DPROAD_alignSubMenus();
+    }).catch(function (err) { console.error(err); });
+  }
+  function boardUrl(id) { return T.base + "/notice?board=" + encodeURIComponent(id); }
+
   /* -------------------------------------------------------
      제품 목록 (썸네일을 누르면 다음 단계로 이동)
      /products                   전체 제품 — 카테고리별 대제목 아래에 제품 종류를 나열
@@ -383,32 +398,76 @@
   ------------------------------------------------------- */
   function noticeUrl(n) { return T.base + "/notice-view?id=" + encodeURIComponent(n.id); }
 
+  // 공지사항 페이지를 추가 게시판에도 함께 사용: /notice?board=아이디 · /notice-view?board=아이디&id=글
+  function findBoard(id) {
+    $(".page-head__title").textContent = "\u00a0";                      // 게시판 이름을 불러오는 동안 "공지사항"이 보이지 않게
+    var intro = $(".notice-board .head-title");
+    if (intro) intro.hidden = true;
+    return DStore.boards().then(function (boards) {
+      var board = boards.find(function (b) { return b.id === id; });
+      $(".page-head__title").textContent = board ? board.name : T.notice;
+      if (board) document.title = board.name + " | DPROAD";
+      return board;
+    });
+  }
+  function pageBoard(id) {
+    var grid = $("[data-notice-grid]");
+    findBoard(id).then(function (board) {
+      if (!board) { showState(grid, T.noNotice, { href: T.base + "/notice", text: T.notice }); return; }
+      return DStore.posts(id).then(function (rows) {
+        function url(p) { return T.base + "/notice-view?board=" + encodeURIComponent(id) + "&id=" + encodeURIComponent(p.id); }
+        if (!rows.length) showState(grid, T.noNotices);
+        else if (board.type === "gallery") grid.replaceWith(thumbGrid(rows.map(function (p) { return { name: p.title, href: url(p), image: p.images[0] }; })));
+        else drawTiles(grid, rows, url);
+        refreshAos();
+      });
+    }).catch(loadError(grid));
+  }
+  function pageBoardView(id) {
+    var root = $("[data-notice]"), list = { href: boardUrl(id), text: T.list };
+    Promise.all([findBoard(id), DStore.post(id, params.get("id") || "")]).then(function (r) {
+      var p = r[1];
+      if (!r[0] || !p) { showState(root, T.noNotice, r[0] ? list : { href: T.base + "/notice", text: T.list }); return; }
+      document.title = p.title + " | " + r[0].name + " | DPROAD";
+      drawView(root, { label: r[0].name, title: p.title, date: p.created_at, body: p.body, images: p.images }, list.href);
+    }).catch(loadError(root));
+  }
+  function drawTiles(grid, rows, url) {
+    grid.replaceChildren.apply(grid, rows.map(function (n) {
+      return el("li", { "data-aos": "fade-up" }, el("a", { class: "notice-tile", href: url(n) }, [
+        el("span", { class: "notice-tile__title" }, n.title),
+        el("span", { class: "notice-tile__squares", "aria-hidden": "true" }, [0, 1, 2].map(function (i) { return el("i", { style: "--i:" + i }); }))
+      ]));
+    }));
+  }
+  function drawView(root, n, listUrl) {
+    root.replaceChildren(
+      el("p", { class: "notice-view__label" }, n.label),
+      el("h2", { class: "notice-view__title" }, n.title),
+      n.date ? el("time", { class: "notice-view__date", datetime: n.date }, formatDate(n.date)) : "",
+      richText(el("div", { class: "notice-view__body rich-text" }), n.body),
+      n.images && n.images.length ? el("div", { class: "notice-view__images" }, n.images.map(function (im) { return el("img", { src: safeSrc(im.src), alt: "", loading: "lazy" }); })) : "",
+      el("div", { class: "notice-view__foot" }, el("a", { class: "btn-outline", href: listUrl }, T.list))
+    );
+  }
+
   function pageNotice() {
+    if (params.get("board")) { pageBoard(params.get("board")); return; }
     var grid = $("[data-notice-grid]");
     DStore.notices().then(function (rows) {
       if (!rows.length) { showState(grid, T.noNotices); return; }
-      grid.replaceChildren.apply(grid, rows.map(function (n) {
-        return el("li", { "data-aos": "fade-up" }, el("a", { class: "notice-tile", href: noticeUrl(n) }, [
-          el("span", { class: "notice-tile__title" }, n.title),
-          el("span", { class: "notice-tile__squares", "aria-hidden": "true" }, [0, 1, 2].map(function (i) { return el("i", { style: "--i:" + i }); }))
-        ]));
-      }));
+      drawTiles(grid, rows, noticeUrl);
       refreshAos();
     }).catch(loadError(grid));
   }
 
   function pageNoticeView() {
+    if (params.get("board")) { pageBoardView(params.get("board")); return; }
     var root = $("[data-notice]");
     DStore.notice(params.get("id") || "").then(function (n) {
       if (!n) { showState(root, T.noNotice, { href: T.base + "/notice", text: T.list }); return; }
       document.title = n.title + " | " + T.notice + " | DPROAD";
-      root.replaceChildren(
-        el("p", { class: "notice-view__label" }, n.label),
-        el("h2", { class: "notice-view__title" }, n.title),
-        n.posted_on ? el("time", { class: "notice-view__date", datetime: n.posted_on }, formatDate(n.posted_on)) : "",
-        richText(el("div", { class: "notice-view__body rich-text" }), n.body),
-        el("div", { class: "notice-view__foot" }, el("a", { class: "btn-outline", href: T.base + "/notice" }, T.list))
-      );
+      drawView(root, { label: n.label, title: n.title, date: n.posted_on, body: n.body }, T.base + "/notice");
     }).catch(loadError(root));
   }
 
@@ -750,7 +809,7 @@
     products: pageProducts, product: pageProduct, inquiry: pageInquiry, notice: pageNotice,
     "notice-view": pageNoticeView, competitiveness: pageCompetitiveness, transfer: pageTransferPaper, about: pageAbout
   };
-  syncGnb();
+  syncGnb(); syncBoards();
   var page = pages[document.body.dataset.page];
   if (page) page();
   var home = $("[data-home-notices]");

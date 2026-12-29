@@ -529,6 +529,8 @@ textarea.input { display: block; min-height: 200px; padding-block: 16px; line-he
 .notice-view { padding-block: clamp(3.5rem, 10.8vw, 12.9375rem) clamp(3rem, 4vw, 4.75rem); }
 .notice-view__label { font-size: var(--fs-sub); font-weight: 700; color: var(--color-primary); }
 .notice-view__title { margin-top: 0.25em; font-size: var(--fs-head); font-weight: 700; line-height: 1.2; color: var(--color-black); overflow-wrap: anywhere; }
+.notice-view__images { display: grid; justify-items: center; gap: clamp(1rem, 2vw, 2rem); margin-top: clamp(2rem, 4vw, 4rem); }
+.notice-view__images img { max-width: 100%; height: auto; }
 .notice-view__date { display: block; margin-top: 1.1em; font-size: var(--fs-sub); color: var(--color-muted); }
 .notice-view__body {
   margin-top: clamp(1.5rem, 2.08vw, 2.5rem);
