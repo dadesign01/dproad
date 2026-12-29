@@ -172,6 +172,7 @@
   }
   var eq = function (v) { return "eq." + encodeURIComponent(v); };
   var remote = mode === "supabase";
+  var loadingCategories = null;
 
   /* -------------------------------------------------------
      공개 API
@@ -181,10 +182,23 @@
     newId: newId,
 
     categories: function () {
-      return (remote ? rest("product_categories?order=sort") : localList("categories").then(function (r) { return r.sort(bySort); })).then(localizeAll);
+      // 메뉴와 본문이 동시에 요청하면 한 번만 불러옴
+      if (remote && !loadingCategories) {
+        loadingCategories = rest("product_categories?order=sort");
+        var done = function () { loadingCategories = null; };
+        loadingCategories.then(done, done);
+      }
+      return (remote ? loadingCategories.then(clone) : localList("categories").then(function (r) { return r.sort(bySort); })).then(localizeAll);
     },
 
     products: function (category, includeHidden) {
+      if (remote && !includeHidden) {      // 홈페이지 목록: 썸네일에 필요한 항목만 (상세 내용은 product 에서)
+        return rest("products?select=id,category,type,name,sort,image:images->0,ja:i18n->ja->>name,en:i18n->en->>name&published=eq.true&order=category,sort" + (category ? "&category=" + eq(category) : "")).then(function (rows) {
+          return rows.map(function (p) {
+            return localize({ id: p.id, category: p.category, type: p.type, name: p.name, sort: p.sort, images: p.image ? [p.image] : [], i18n: { ja: { name: p.ja }, en: { name: p.en } } });
+          });
+        });
+      }
       if (remote) {
         return rest("products?order=category,sort" + (category ? "&category=" + eq(category) : "") + (includeHidden ? "" : "&published=eq.true"), null, includeHidden).then(localizeAll);
       }
